@@ -19,6 +19,7 @@
       lsp-plugins
       x42-plugins
       carla
+      neural-amp-modeler-lv2
     ];
   };
 }
