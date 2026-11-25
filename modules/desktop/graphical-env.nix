@@ -19,18 +19,33 @@
 
   services.pipewire = {
     enable = true;
-    extraConfig.pipewire-pulse."51-block-vesktop-source" = {
-      "pulse.rules" = [
-        {
-          matches = [
-            {
-              "application.process.binary" = "electron";
-              "application.name" = "vesktop";
-            }
-          ];
-          actions.quirks = [ "block-source-volume" ];
-        }
-      ];
+    extraConfig.pipewire-pulse = {
+      "51-block-vesktop-source" = {
+        "pulse.rules" = [
+          {
+            matches = [
+              {
+                "application.process.binary" = "electron";
+                "application.name" = "vesktop";
+              }
+            ];
+            actions.quirks = [ "block-source-volume" ];
+          }
+        ];
+      };
+      "52-block-element-source" = {
+        "pulse.rules" = [
+          {
+            matches = [
+              {
+                "application.process.binary" = "electron";
+                "application.name" = "Element";
+              }
+            ];
+            actions.quirks = [ "block-source-volume" ];
+          }
+        ];
+      };
     };
   };
 
