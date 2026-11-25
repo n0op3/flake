@@ -23,7 +23,7 @@
     v4l-utils
     anki
     libreoffice
-    fastfetch
+    microfetch
     vial
     mpv
     stow
