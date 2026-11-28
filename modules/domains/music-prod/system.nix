@@ -18,7 +18,6 @@
       musnix.enable = true;
       services.pipewire = {
         alsa.support32Bit = true;
-        jack.enable = true;
       };
     })
   ];
