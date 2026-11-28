@@ -4,6 +4,9 @@
   pkgs,
   ...
 }:
+let
+  tui-timer = pkgs.callPackage ./modules/nix/pkgs/tui-timer.nix { };
+in
 {
   home.stateVersion = "25.11";
 
@@ -62,6 +65,7 @@
     sone
     seahorse
     ydotool
+    tui-timer
   ];
 
   programs.firefox = {
