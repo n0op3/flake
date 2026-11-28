@@ -1,4 +1,27 @@
-{ inputs, pkgs, ... }:
+{
+  lib,
+  inputs,
+  pkgs,
+  ...
+}:
+let
+  wlrRemote = pkgs.xdg-desktop-portal-wlr.overrideAttrs (old: {
+    src = pkgs.fetchFromGitHub {
+      owner = "David96";
+      repo = "xdg-desktop-portal-wlr";
+      rev = "remotedesktop";
+      hash = "sha256-BuigVzpH/zb4cdfJE1m46BGchWWui626zzFUbZLILOg=";
+    };
+    buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.libxkbcommon ];
+    mesonFlags = (old.mesonFlags or [ ]) ++ [ "-Dwerror=false" ];
+    postInstall = (old.postInstall or "") + ''
+      f=$out/share/xdg-desktop-portal/portals/wlr.portal
+      grep -q RemoteDesktop "$f" || \
+        sed -i 's/^Interfaces=.*/&org.freedesktop.impl.portal.RemoteDesktop;/' "$f"
+    '';
+  });
+in
+
 {
   programs.hyprland = {
     enable = true;
@@ -10,6 +33,14 @@
   xdg.portal = {
     enable = true;
     config.common.default = "*";
+    extraPortals = [ wlrRemote ];
+    config.hyprland = {
+      default = [
+        "hyprland"
+        "gtk"
+      ];
+      "org.freedesktop.impl.portal.RemoteDesktop" = [ "wlr" ];
+    };
   };
 
   environment.pathsToLink = [
