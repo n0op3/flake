@@ -11,6 +11,7 @@
   };
 
   programs.kclock.enable = true;
+  programs.kdeconnect.enable = true;
 
   services = {
     envfs.enable = true;
