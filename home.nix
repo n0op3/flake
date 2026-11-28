@@ -39,6 +39,7 @@
     satty
     eog
     libnotify
+    davinci-resolve
     kdePackages.kdenlive
     networkmanager_dmenu
     cloudflared
