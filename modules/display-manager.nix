@@ -16,7 +16,7 @@
   environment.systemPackages = [
     (inputs.pixie-sddm.packages.${pkgs.stdenv.hostPlatform.system}.pixie-sddm.override {
       fontFamily = "JetBrains Mono";
-      use24Hourclock = true;
+      use24HourClock = true;
       background = builtins.path {
         path = ../assets/sddm-background.png;
         name = "sddm-background.png";
