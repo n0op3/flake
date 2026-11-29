@@ -32,6 +32,6 @@
     softwareDev.enable = true;
     engineering.enable = true;
     cybersec.enable = true;
-    plymouth.enable = false;
+    plymouth.enable = true;
   };
 }
