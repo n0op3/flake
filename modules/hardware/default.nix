@@ -21,6 +21,7 @@
     "rtsx_pci_sdmmc"
   ];
   boot.kernelModules = [
+    "i915"
     "kvm-intel"
     "kvm-intel"
     "v4l2loopback"
