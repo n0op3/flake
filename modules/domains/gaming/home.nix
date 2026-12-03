@@ -14,6 +14,7 @@
       gamemode
       gamescope
       prismlauncher
+      flightgear
       smassh
       protonplus
       protontricks
