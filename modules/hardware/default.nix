@@ -20,8 +20,12 @@
     "usbhid"
     "rtsx_pci_sdmmc"
   ];
+  # The Intel GPU must be up before Plymouth starts in the initrd. Otherwise
+  # Plymouth renders on simpledrm and later has to hand the framebuffer over
+  # to the real GPU driver while it is still running.
+  boot.initrd.kernelModules = [ "i915" ];
+
   boot.kernelModules = [
-    "i915"
     "kvm-intel"
     "kvm-intel"
     "v4l2loopback"
