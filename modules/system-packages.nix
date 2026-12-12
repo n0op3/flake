@@ -25,6 +25,7 @@
     smartmontools
     tree
     man-pages
+    man-pages-posix
     tldr
     zip
     vulkan-tools

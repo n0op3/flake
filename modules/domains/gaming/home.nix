@@ -9,7 +9,7 @@
     home.packages = with pkgs; [
       lutris-unwrapped
       heroic
-      millennium-steam
+      steamWithMillennium
       steam-run
       gamemode
       gamescope

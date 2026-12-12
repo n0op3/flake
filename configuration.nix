@@ -20,6 +20,11 @@
   ];
 
   documentation = {
+    man = {
+        enable = true;
+        cache.enable = true;
+    };
+
     nixos.enable = false;
     doc.enable = false;
     info.enable = false;
