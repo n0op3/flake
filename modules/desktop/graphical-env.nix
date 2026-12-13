@@ -10,7 +10,7 @@ let
       owner = "David96";
       repo = "xdg-desktop-portal-wlr";
       rev = "remotedesktop";
-      hash = "sha256-BuigVzpH/zb4cdfJE1m46BGchWWui626zzFUbZLILOg=";
+      hash = "sha256-zavGZiQV5ntLNXwaYR0m4U7Rz58TNeGDjU9eYzmZ3DE=";
     };
     buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.libxkbcommon ];
     mesonFlags = (old.mesonFlags or [ ]) ++ [ "-Dwerror=false" ];
