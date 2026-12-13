@@ -38,11 +38,6 @@
 
     # END Hyprland
 
-    pixie-sddm = {
-      url = "github:xCaptaiN09/pixie-sddm";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     fenix = {
       url = "github:nix-community/fenix";
       inputs.nixpkgs.follows = "nixpkgs";

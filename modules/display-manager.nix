@@ -1,27 +1,11 @@
 { inputs, pkgs, ... }: {
-  services.displayManager.sddm = {
+  services.greetd = {
     enable = true;
-    theme = "pixie";
-    wayland.enable = true;
-
-    package = pkgs.kdePackages.sddm;
-
-    extraPackages = with pkgs; [
-      kdePackages.qtsvg
-      kdePackages.qtdeclarative
-      kdePackages.qt5compat
-    ];
-  };
-
-  environment.systemPackages = [
-    (inputs.pixie-sddm.packages.${pkgs.stdenv.hostPlatform.system}.pixie-sddm.override {
-      fontFamily = "JetBrains Mono";
-      use24HourClock = true;
-      background = builtins.path {
-        path = ../assets/sddm-background.png;
-        name = "sddm-background.png";
+    settings = {
+      default_session = {
+        user = "greeter";
+        command = "${pkgs.tuigreet}/bin/tuigreet --remember"; 
       };
-      avatar = ../assets/sddm-avatar.png;
-    })
-  ];
+    };
+  };
 }
