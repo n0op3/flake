@@ -5,6 +5,9 @@
     options iwlmvm bt_coex_active=1
   '';
 
+  # Monitoring
+  services.vnstat.enable = true;
+
   systemd.services.NetworkManager-wait-online.enable = false;
   networking = {
     hostName = "${settings.hostname}";
