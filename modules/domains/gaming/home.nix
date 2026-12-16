@@ -12,7 +12,6 @@
       steamWithMillennium
       steam-run
       gamemode
-      gamescope
       prismlauncher
       flightgear
       smassh
