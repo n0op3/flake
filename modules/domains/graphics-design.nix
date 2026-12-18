@@ -9,6 +9,7 @@
   config = lib.mkIf nihonConfig.graphicsDesign.enable {
     home.packages = with pkgs; [
       gimp
+      darktable
       inkscape
       krita
       figma-linux
