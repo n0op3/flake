@@ -749,11 +749,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797174020,
-        "narHash": "sha256-WrQVs0RilyIEUlakmsGnsODbFDRf0jgImRyy1MPLAJ0=",
+        "lastModified": 1797754240,
+        "narHash": "sha256-hjYDQLCDJkYj/+7vnFs2uVPJkJ3z1hXgV5YBm72RvAw=",
         "owner": "lullabyX",
         "repo": "sone",
-        "rev": "ba89c24eaff7d409a066ed3db9105fc6fc20e05e",
+        "rev": "792ae10e82dc325dbf44f5506c17bbddc04fc17c",
         "type": "github"
       },
       "original": {
