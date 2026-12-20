@@ -27,6 +27,7 @@ in
     anki
     libreoffice
     microfetch
+    onefetch
     vial
     mpv
     stow
