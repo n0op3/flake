@@ -28,7 +28,6 @@
 
   boot.kernelModules = [
     "kvm-intel"
-    "kvm-intel"
     "v4l2loopback"
     "snd-aloop"
     "ntsync"

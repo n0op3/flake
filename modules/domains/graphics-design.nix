@@ -13,6 +13,8 @@
       inkscape
       krita
       figma-linux
+      davinci-resolve
+      kdePackages.kdenlive
       (pkgs.symlinkJoin {
         name = "blender";
         paths = [
