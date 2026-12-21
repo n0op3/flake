@@ -2,6 +2,7 @@
   config,
   lib,
   modulesPath,
+  pkgs,
   ...
 }:
 
@@ -31,9 +32,15 @@
     "v4l2loopback"
     "snd-aloop"
     "ntsync"
+    "lenovo-legion-module"
   ];
   boot.extraModulePackages = with config.boot.kernelPackages; [
+    lenovo-legion-module
     v4l2loopback
+  ];
+
+  environment.systemPackages = with pkgs; [
+    lenovo-legion
   ];
 
   hardware.enableAllFirmware = true;
