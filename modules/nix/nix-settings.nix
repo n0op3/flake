@@ -1,4 +1,4 @@
-{ settings, pkgs, ... }: {
+{ pkgs, ... }: {
   nix.settings = {
     cores = 3;
     max-jobs = 4;
@@ -18,7 +18,6 @@
 
   programs.nh = {
     enable = true;
-    flake = "/home/${settings.username}/flake";
   };
 
   environment.systemPackages = with pkgs; [

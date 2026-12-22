@@ -1,4 +1,6 @@
 {
+  outputs = inputs: import ./hosts inputs;
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -68,40 +70,4 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-
-  outputs =
-    {
-      self,
-      nixpkgs,
-      home-manager,
-      ...
-    }@inputs:
-    let
-      system = "x86_64-linux";
-      settings = {
-        hostname = "shinjuku";
-        username = "n0op3";
-      };
-    in
-    {
-      nixosConfigurations.${settings.hostname} = nixpkgs.lib.nixosSystem {
-        inherit system;
-
-        specialArgs = {
-          inherit
-            system
-            inputs
-            settings
-            ;
-        };
-
-        modules = [
-          ./modules/options.nix
-          ./configuration.nix
-
-          home-manager.nixosModules.home-manager
-          ./modules/home-manager.nix
-        ];
-      };
-    };
 }

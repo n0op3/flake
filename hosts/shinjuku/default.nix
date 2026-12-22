@@ -1,0 +1,12 @@
+{
+  imports = [
+    ./hardware
+    ./configuration.nix
+    ../../homes/n0op3/home.nix
+
+    ./modules
+    ../../modules/domains/system.nix
+  ];
+
+  system.stateVersion = "25.11";
+}

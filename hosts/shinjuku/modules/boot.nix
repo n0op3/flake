@@ -1,0 +1,46 @@
+{
+  pkgs,
+  ...
+}:
+{
+  # No backlight restoration
+  systemd.services."systemd-backlight@".enable = false;
+
+  boot = {
+    kernelPackages = pkgs.linuxPackages_latest;
+
+    kernel.sysctl = {
+      "kernel.sysrq" = 1;
+      "kernel.panic" = 10;
+      "kernel.panic_on_oops" = 1;
+    };
+
+    initrd.checkJournalingFS = false;
+
+    loader = {
+      timeout = 0;
+
+      systemd-boot.enable = true;
+
+      efi = {
+        canTouchEfiVariables = true;
+        efiSysMountPoint = "/boot";
+      };
+    };
+    # Silent boot
+    consoleLogLevel = 3;
+    kernelParams = [
+      "quiet"
+      "udev.log_level=3"
+      "systemd.show_status=auto"
+      "vt.global_cursor_default=0"
+      "systemd.unit=graphical.target"
+    ];
+
+    plymouth = {
+      enable = true;
+      theme = "mac-style";
+      themePackages = [ pkgs.mac-style-plymouth ];
+    };
+  };
+}

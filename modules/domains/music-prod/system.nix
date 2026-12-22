@@ -1,24 +1,12 @@
-{
-  config,
-  inputs,
-  lib,
-  ...
-}:
-{
+{ inputs, ... }: {
   imports = [ inputs.musnix.nixosModules.musnix ];
 
-  config = lib.mkMerge [
-    {
-      services.pipewire = {
-        alsa.enable = true;
-        pulse.enable = true;
-      };
-    }
-    (lib.mkIf config.nihonConfig.music.enable {
-      musnix.enable = true;
-      services.pipewire = {
-        alsa.support32Bit = true;
-      };
-    })
-  ];
+  services.pipewire = {
+    alsa.enable = true;
+    pulse.enable = true;
+  };
+  musnix.enable = true;
+  services.pipewire = {
+    alsa.support32Bit = true;
+  };
 }
