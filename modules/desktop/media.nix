@@ -5,6 +5,7 @@
     eog
     ffmpeg
     yt-dlp
+    tork
     ffmpegthumbnailer
     file-roller
     scrcpy
