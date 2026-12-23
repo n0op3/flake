@@ -5,6 +5,7 @@
       imports = [
         inputs.flake-parts.flakeModules.modules
         ./hosts
+        (inputs.import-tree ./dendritic-experiment)
       ];
       systems = [ "x86_64-linux" ];
     };
@@ -12,6 +13,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-parts.url = "github:hercules-ci/flake-parts";
+    import-tree.url = "github:vic/import-tree";
 
     home-manager = {
       url = "github:nix-community/home-manager/master";

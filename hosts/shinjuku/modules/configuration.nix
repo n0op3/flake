@@ -1,10 +1,10 @@
-{
+{ inputs, ... }: {
   home-manager.startAsUserService = true;
 
   imports = [
+    inputs.self.modules.nixos.display-manager
     ../../../modules/nix
     ../../../modules/network.nix
-    ../../../modules/display-manager.nix
     ../../../modules/shell.nix
     ../../../modules/virtualization.nix
     ../../../modules/domains/system.nix
