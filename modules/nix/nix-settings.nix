@@ -16,9 +16,7 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  programs.nh = {
-    enable = true;
-  };
+  programs.nh.enable = true;
 
   environment.systemPackages = with pkgs; [
     nix-output-monitor

@@ -19,6 +19,8 @@
     shell = pkgs.zsh;
   };
 
+  programs.nh.flake = "/home/n0op3/flake";
+
   home-manager.users.n0op3 = {
     home.stateVersion = "25.11";
 

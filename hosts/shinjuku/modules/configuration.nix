@@ -4,7 +4,6 @@
   imports = [
     ../../../modules/nix
     ../../../modules/network.nix
-    ../../../modules/input.nix
     ../../../modules/display-manager.nix
     ../../../modules/shell.nix
     ../../../modules/virtualization.nix

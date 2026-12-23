@@ -12,6 +12,7 @@
     ./power-management.nix
     ./filesystems.nix
     ./graphics.nix
+    ./input.nix
   ];
 
   boot.initrd.availableKernelModules = [
