@@ -1,8 +1,8 @@
-{ nixpkgs, ... }@inputs:
+{ inputs, ... }:
 let
   mkHost =
     { hostName, system }:
-    nixpkgs.lib.nixosSystem {
+    inputs.nixpkgs.lib.nixosSystem {
       specialArgs = {
         inherit inputs system;
       };
@@ -18,7 +18,7 @@ let
     };
 in
 {
-  nixosConfigurations = {
+  flake.nixosConfigurations = {
     shinjuku = mkHost {
       hostName = "shinjuku";
       system = "x86_64-linux";
