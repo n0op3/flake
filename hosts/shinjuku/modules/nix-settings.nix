@@ -1,0 +1,33 @@
+{ pkgs, ... }: {
+  programs.nix-ld.libraries = with pkgs; [
+    # Any missing dynamic libraries for unpackaged programs
+    # go here, NOT in environment.systemPackages
+
+    # General
+    fontconfig
+    freetype
+
+    # Core C/C++ runtime (rustup toolchain needs)
+    stdenv.cc.cc.lib # libstdc++, libgcc_s
+    zlib
+    openssl
+
+    # Bevy: input (gamepad/device detection)
+    udev
+    libudev-zero # alt udev impl some distros/binaries expect; harmless to include alongside udev
+
+    # Bevy: audio backend
+    alsa-lib
+
+    # Bevy: windowing/graphics
+    wayland
+    libxkbcommon
+    vulkan-loader
+
+    # Bevy: windowing fallback (X11, in case anything still probes for it)
+    libx11
+    libxcursor
+    libxrandr
+    libxi
+  ];
+}
