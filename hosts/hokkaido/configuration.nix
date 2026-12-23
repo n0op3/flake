@@ -77,13 +77,6 @@
   fonts.enableDefaultPackages = true;
 
   # login
-  programs.regreet.enable = true;
-  programs.regreet.compositor.environment.XDG_DATA_DIRS = "/run/current-system/sw/share";
-  programs.regreet.settings.background = {
-    path = "/etc/finix/wallpaper.png";
-    fit = "Cover";
-  };
-  programs.regreet.settings.GTK.application_prefer_dark_theme = true;
   services.greetd.settings.terminal.vt = 1;
   services.getty.ttys = [
     "tty2"

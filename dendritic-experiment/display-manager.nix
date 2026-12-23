@@ -1,5 +1,5 @@
-{
-  flake.modules.nixos.display-manager = { pkgs, ... }: {
+let
+    greetd = { pkgs, ... }: {
     services.greetd = {
       enable = true;
       settings = {
@@ -9,5 +9,11 @@
         };
       };
     };
+  };
+in
+{
+  flake.modules = {
+      nixos.display-manager = greetd;
+      generic.finix-display-manager = greetd;
   };
 }
