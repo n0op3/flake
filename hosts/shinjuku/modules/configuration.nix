@@ -1,6 +1,4 @@
 { inputs, ... }: {
-  home-manager.startAsUserService = true;
-
   # NixOS only, TODO: make it properly dendritic
   programs.nh.flake = "/home/n0op3/flake";
 

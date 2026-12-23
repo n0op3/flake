@@ -6,6 +6,8 @@
 
     ./modules
     ../../modules/domains/system.nix
+    ../../modules/desktop/home.nix
+    ../../modules/domains/home.nix
   ];
 
   system.stateVersion = "25.11";

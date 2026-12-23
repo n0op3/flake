@@ -1,40 +1,39 @@
-{ inputs, pkgs, config, ... }:
 {
-  home.packages = with pkgs; [
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  environment.systemPackages = with pkgs; [
     pywal16
     pywalfox-native
     inputs.themecord.packages.${pkgs.stdenv.hostPlatform.system}.default
     bibata-cursors
     cava
     nwg-look
+    (rofi.override { plugins = [ rofi-emoji ]; })
   ];
 
   programs.firefox = {
     enable = true;
-    configPath = "${config.xdg.configHome}/mozilla/firefox";
-    nativeMessagingHosts = with pkgs; [
+    nativeMessagingHosts.packages = with pkgs; [
       pywalfox-native
     ];
   };
 
   qt = {
     enable = true;
-    style.name = "kvantum";
+    platformTheme = "qt5ct";
+    style = "kvantum";
   };
 
-  home.sessionVariables = {
-    QT_QPA_PLATFORMTHEME = "kvantum";
+  environment.variables.QT_QPA_PLATFORMTHEME = lib.mkForce "kvantum";
+  environment.sessionVariables = {
     DOTNET_ROOT = "${pkgs.dotnet-sdk_10}/share/dotnet";
     DOTNET_ROOT_X64 = "${pkgs.dotnet-sdk_10}/share/dotnet";
   };
 
-  programs.rofi = {
-    enable = true;
-    plugins = [ pkgs.rofi-emoji ];
-  };
-
-  home.file.".local/share/icons/default" = {
-    source = "${pkgs.bibata-cursors}/share/icons/Bibata-Modern-Ice/";
-    recursive = true;
-  };
+  hjem.users.n0op3.xdg.data.files."icons/default".source =
+    "${pkgs.bibata-cursors}/share/icons/Bibata-Modern-Ice";
 }

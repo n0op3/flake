@@ -4,11 +4,12 @@
     ./webdev.nix
   ];
 
-  home.packages = with pkgs; [
+  environment.systemPackages = with pkgs; [
     # Additional editors
     vscode
     vscode-extensions.vadimcn.vscode-lldb
     glrnvim
+    jujutsu
 
     # Toolchains
     gcc
@@ -45,40 +46,9 @@
 
   services.syncthing.enable = true;
 
-  programs.jujutsu = {
-    enable = true;
-    settings = {
-      user = {
-        name = "n0op3";
-        email = "n0op3@proton.me";
-      };
-      ui.default-command = [
-        "log"
-        "--limit"
-        "8"
-      ];
-      aliases = {
-        fetchall = [
-          "git"
-          "fetch"
-          "--all-remotes"
-        ];
-        pushall = [
-          "util"
-          "exec"
-          "--"
-          "bash"
-          "-c"
-          ''for r in $(jj git remote list | awk '{print $1}'); do jj git push --remote "$r" "$@"; done''
-          ""
-        ];
-      };
-    };
-  };
-
   programs.git = {
     enable = true;
-    settings = {
+    config = {
       init.defaultBranch = "main";
       pull.rebase = true;
 

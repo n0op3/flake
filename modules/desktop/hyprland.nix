@@ -1,18 +1,24 @@
 { inputs, pkgs, ... }:
 {
-  home.file.".config/hypr/nix-plugins.lua".text = ''
+  hjem.users.n0op3.xdg.config.files."hypr/nix-plugins.lua".text = ''
     return {
       "${inputs.gloview.packages.${pkgs.stdenv.hostPlatform.system}.gloview}/lib/libgloview.so",
     }
   '';
 
-  home.file.".local/share/hyprland/stubs".source = "${
+  hjem.users.n0op3.xdg.data.files."hyprland/stubs".source = "${
     inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland
   }/share/hypr/stubs";
 
-  services.hyprpolkitagent.enable = true;
+  systemd.user.services.hyprpolkitagent = {
+    description = "Hyprland PolicyKit Agent";
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    wantedBy = [ "graphical-session.target" ];
+    serviceConfig.ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
+  };
 
-  home.packages = with pkgs; [
+  environment.systemPackages = with pkgs; [
     hyprlock
     hypridle
     hyprshutdown

@@ -3,7 +3,7 @@ let
   tui-timer = pkgs.callPackage ../nix/pkgs/tui-timer.nix { };
 in
 {
-  home.packages = with pkgs; [
+  environment.systemPackages = with pkgs; [
     kitty
     starship
     jj-starship

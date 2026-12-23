@@ -1,6 +1,6 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
-  home.packages = with pkgs; [
+  environment.systemPackages = with pkgs; [
     droidcam
     v4l-utils
     anki
@@ -24,8 +24,36 @@
     ydotool
   ];
 
-  services.activitywatch = {
-    enable = true;
-    watchers.awatcher.package = pkgs.awatcher;
+  systemd.user.targets.activitywatch = {
+    description = "ActivityWatch server";
+    wantedBy = [ "default.target" ];
+  };
+
+  systemd.user.services = {
+    activitywatch = {
+      description = "ActivityWatch time tracker server";
+      bindsTo = [ "activitywatch.target" ];
+      wantedBy = [ "activitywatch.target" ];
+      serviceConfig = {
+        ExecStart = "${lib.getExe' pkgs.activitywatch "aw-server"}";
+        Restart = "on-failure";
+        LockPersonality = true;
+        NoNewPrivileges = true;
+        RestrictNamespaces = true;
+      };
+    };
+
+    "activitywatch-watcher-awatcher" = {
+      description = "ActivityWatch watcher 'awatcher'";
+      after = [ "activitywatch.service" ];
+      bindsTo = [ "activitywatch.target" ];
+      wantedBy = [ "activitywatch.target" ];
+      serviceConfig = {
+        ExecStart = "${lib.getExe' pkgs.awatcher "awatcher"}";
+        LockPersonality = true;
+        NoNewPrivileges = true;
+        RestrictNamespaces = true;
+      };
+    };
   };
 }

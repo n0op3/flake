@@ -4,8 +4,14 @@
   finit.runlevel = 3;
   finit.services.nix-daemon.environment.CURL_CA_BUNDLE = config.security.pki.caBundle;
   services.nix-daemon.enable = true;
-  services.nix-daemon.settings.experimental-features = [ "nix-command" "flakes" ];
-  services.nix-daemon.settings.trusted-users = [ "root" "@wheel" ];
+  services.nix-daemon.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+  services.nix-daemon.settings.trusted-users = [
+    "root"
+    "@wheel"
+  ];
 
   services.dbus.enable = true;
   services.sysklogd.enable = true;
@@ -38,8 +44,14 @@
   services.dhcpcd.enable = true;
   services.dhcpcd.extraArgs = [ "--noipv6rs" ];
   programs.resolvconf.enable = true;
-  programs.resolvconf.settings.name_servers_append = [ "1.1.1.1" "1.0.0.1" ];
-  programs.resolvconf.settings.resolv_conf_options = [ "timeout:2" "attempts:2" ];
+  programs.resolvconf.settings.name_servers_append = [
+    "1.1.1.1"
+    "1.0.0.1"
+  ];
+  programs.resolvconf.settings.resolv_conf_options = [
+    "timeout:2"
+    "attempts:2"
+  ];
   programs.resolvconf.settings.libc_restart = "true";
 
   services.iwd.enable = true;
@@ -73,7 +85,13 @@
   };
   programs.regreet.settings.GTK.application_prefer_dark_theme = true;
   services.greetd.settings.terminal.vt = 1;
-  services.getty.ttys = [ "tty2" "tty3" "tty4" "tty5" "tty6" ];
+  services.getty.ttys = [
+    "tty2"
+    "tty3"
+    "tty4"
+    "tty5"
+    "tty6"
+  ];
 
   # audio
   programs.pipewire.enable = true;
@@ -89,7 +107,12 @@
 
   users.users."n0op3" = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "video" "audio" config.services.seatd.group ];
+    extraGroups = [
+      "wheel"
+      "video"
+      "audio"
+      config.services.seatd.group
+    ];
   };
 
   # hardware
@@ -115,11 +138,13 @@
     shadow
     foot
     firefox
-    (lib.hiPrio (writeShellScriptBin "finix-rebuild" ''
-      set -e
-      ${git}/bin/git -C /etc/finix add -A
-      exec ${nixos-rebuild}/bin/nixos-rebuild "''${1:-switch}" --flake /etc/finix#finixos "''${@:2}"
-    ''))
+    (lib.hiPrio (
+      writeShellScriptBin "finix-rebuild" ''
+        set -e
+        ${git}/bin/git -C /etc/finix add -A
+        exec ${nixos-rebuild}/bin/nixos-rebuild "''${1:-switch}" --flake /etc/finix#finixos "''${@:2}"
+      ''
+    ))
     fastfetch
     (writeShellScriptBin "neofetch" ''
       exec ${fastfetch}/bin/fastfetch "$@"
@@ -139,10 +164,35 @@
       };
     };
     modules = [
-      "title" "separator" "os" "host" "kernel" "uptime" "packages" "shell"
-      "display" "de" "wm" "wmtheme" "theme" "icons" "font" "cursor"
-      "terminal" "terminalfont" "cpu" "gpu" "memory" "swap" "disk"
-      "localip" "battery" "poweradapter" "locale" "break" "colors"
+      "title"
+      "separator"
+      "os"
+      "host"
+      "kernel"
+      "uptime"
+      "packages"
+      "shell"
+      "display"
+      "de"
+      "wm"
+      "wmtheme"
+      "theme"
+      "icons"
+      "font"
+      "cursor"
+      "terminal"
+      "terminalfont"
+      "cpu"
+      "gpu"
+      "memory"
+      "swap"
+      "disk"
+      "localip"
+      "battery"
+      "poweradapter"
+      "locale"
+      "break"
+      "colors"
     ];
   };
 
