@@ -1,6 +1,6 @@
 { inputs, ... }:
 let
-  mkHost =
+  mkNixOSHost =
     { hostName, system }:
     inputs.nixpkgs.lib.nixosSystem {
       specialArgs = {
@@ -16,11 +16,52 @@ let
         }
       ];
     };
+  mkFinixHost =
+  { hostName, system }:
+  let
+    pkgs = import inputs.nixpkgs {
+      inherit system;
+      config.allowUnfree = true;
+    };
+  in
+  inputs.finix.lib.finixSystem {
+    inherit (pkgs) lib;
+    specialArgs = { inherit inputs system; };
+
+    modules = with inputs.finix.nixosModules; [
+      { nixpkgs.pkgs = inputs.nixpkgs.lib.mkDefault pkgs; }
+      ./${hostName}
+      { networking.hostName = hostName; }
+        nix-daemon
+        chronyd
+        openssh
+        sysklogd
+        limine
+        sudo
+        polkit
+        getty
+        bash
+        dhcpcd
+        iwd
+        bluetooth
+        regreet
+        pipewire
+        wireplumber
+        rtkit
+        mango
+        mdevd
+    ];
+  };
 in
 {
   flake.nixosConfigurations = {
-    shinjuku = mkHost {
+    shinjuku = mkNixOSHost {
       hostName = "shinjuku";
+      system = "x86_64-linux";
+    };
+
+    hokkaido = mkFinixHost {
+      hostName = "hokkaido";
       system = "x86_64-linux";
     };
   };
