@@ -131,25 +131,20 @@
     zsh
     stow
     git
+    btop
     jujutsu
     wget
     iproute2
     iputils
     pciutils
     shadow
-    foot
     firefox
     (lib.hiPrio (
       writeShellScriptBin "finix-rebuild" ''
         set -e
-        ${git}/bin/git -C /etc/finix add -A
-        exec ${nixos-rebuild}/bin/nixos-rebuild "''${1:-switch}" --flake /etc/finix#finixos "''${@:2}"
+        exec ${nixos-rebuild}/bin/nixos-rebuild
       ''
     ))
-    fastfetch
-    (writeShellScriptBin "neofetch" ''
-      exec ${fastfetch}/bin/fastfetch "$@"
-    '')
   ];
 
   services.openssh.enable = true;
