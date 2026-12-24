@@ -38,17 +38,11 @@
 
     # Hyprland
 
-    # gloview is built against this input and only supports the 0.57 API.
     hyprland.url = "github:hyprwm/Hyprland?ref=v0.57.2";
 
     hyprquickframe = {
       url = "github:n0op3/HyprQuickFrame";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    gloview = {
-      url = "github:fedsfarm/gloview";
-      inputs.hyprland.follows = "hyprland";
     };
 
     # END Hyprland

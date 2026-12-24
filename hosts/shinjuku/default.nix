@@ -6,7 +6,7 @@
 
     ./modules
     ../../modules/domains/system.nix
-    ../../modules/desktop/home.nix
+    ../../modules/desktop
     ../../modules/domains/home.nix
   ];
 

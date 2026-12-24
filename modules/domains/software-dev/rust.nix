@@ -43,7 +43,7 @@ in
     cargo-tarpaulin
 
     # NOTE: needed for windows cross-compilation, since the default compiler is NixOS-only
-    llvmPackages.clang-unwrapped
+    llvmPackages.clang
     llvmPackages.bintools-unwrapped
   ];
 

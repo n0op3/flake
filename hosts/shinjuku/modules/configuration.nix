@@ -4,12 +4,12 @@
 
   imports = [
     inputs.self.modules.nixos.display-manager
+    inputs.self.modules.nixos.hyprland
     ../../../modules/nix
     ../../../modules/network.nix
     ../../../modules/shell.nix
     ../../../modules/virtualization.nix
     ../../../modules/domains/system.nix
-    ../../../modules/desktop/system.nix
   ];
 
   documentation = {

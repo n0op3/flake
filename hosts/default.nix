@@ -51,7 +51,8 @@ let
         wireplumber
         rtkit
         mango
-        mdevd
+        eudev
+        hyprland
       ];
     };
 in

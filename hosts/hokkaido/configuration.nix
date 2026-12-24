@@ -13,6 +13,8 @@
     "@wheel"
   ];
 
+  services.eudev.enable = true;
+  services.elogind.enable = true;
   services.dbus.enable = true;
   services.sysklogd.enable = true;
   services.polkit.enable = true;
@@ -36,8 +38,6 @@
   services.nix-daemon.settings.max-jobs = 1;
   services.nix-daemon.settings.cores = 3;
 
-  services.mdevd.enable = true;
-  services.seatd.enable = true;
   services.getty.enable = true;
 
   # network
