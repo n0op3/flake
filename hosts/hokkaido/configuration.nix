@@ -1,6 +1,4 @@
 { config, pkgs, ... }: {
-  imports = [ ./hardware-configuration.nix ];
-
   finit.runlevel = 3;
   finit.services.nix-daemon.environment.CURL_CA_BUNDLE = config.security.pki.caBundle;
   services.nix-daemon.enable = true;

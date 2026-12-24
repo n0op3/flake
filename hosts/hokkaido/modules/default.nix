@@ -1,3 +1,6 @@
 {
-    imports = [ ./cachix.nix ];
+    imports = [
+        ./cachix.nix 
+        ./hibernation.nix
+    ];
 }
