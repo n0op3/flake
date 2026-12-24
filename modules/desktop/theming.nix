@@ -1,6 +1,5 @@
 {
   inputs,
-  lib,
   pkgs,
   ...
 }:
@@ -13,6 +12,8 @@
     cava
     nwg-look
     (rofi.override { plugins = [ rofi-emoji ]; })
+    libsForQt5.qtstyleplugin-kvantum
+    qt6Packages.qtstyleplugin-kvantum
   ];
 
   # programs.firefox = {
@@ -27,8 +28,6 @@
   #   platformTheme = "qt5ct";
   #   style = "kvantum";
   # };
-
-  environment.variables.QT_QPA_PLATFORMTHEME = lib.mkForce "kvantum";
 
   hjem.users.n0op3.xdg.data.files."icons/Bibata-Modern-Ice".source =
     "${pkgs.bibata-cursors}/share/icons/Bibata-Modern-Ice";
