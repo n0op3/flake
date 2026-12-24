@@ -41,6 +41,7 @@ let
     environment.pathsToLink = [
       "/share/applications"
       "/share/xdg-desktop-portal"
+      "/share/icons"
     ];
 
     environment.variables = {
