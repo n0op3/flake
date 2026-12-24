@@ -1,11 +1,10 @@
-{ config, lib, pkgs, modulesPath, ... }: {
+{ pkgs, ... }: {
   boot.initrd.availableKernelModules = [ "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
-  fileSystems."/" =
-    { device = "/dev/disk/by-uuid/4fa1b0c7-8004-4da1-8bd5-4d77a04fe7f6";
+  fileSystems."/" = { device = "/dev/disk/by-uuid/4fa1b0c7-8004-4da1-8bd5-4d77a04fe7f6";
       fsType = "ext4";
     };
 

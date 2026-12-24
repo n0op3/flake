@@ -13,6 +13,7 @@ in
     tui-timer
     file
     vim
+    iw
     wget
     fzf
     ripgrep

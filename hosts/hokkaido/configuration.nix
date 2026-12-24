@@ -116,6 +116,13 @@
   ];
   boot.initrd.kernelModules = [ "i915" ];
 
+  environment.etc."zshenv".text = ''
+      if [ -z "$__ETC_PROFILE_SOURCED" ]; then
+          export __ETC_PROFILE_SOURCED=1
+          emulate sh -c '. /etc/profile'
+      fi
+  '';
+
   environment.systemPackages = with pkgs; [
     neovim
     man-db
@@ -124,6 +131,7 @@
     zsh
     stow
     git
+    jujutsu
     wget
     iproute2
     iputils
@@ -143,51 +151,6 @@
       exec ${fastfetch}/bin/fastfetch "$@"
     '')
   ];
-
-  environment.etc."xdg/fastfetch/config.jsonc".text = builtins.toJSON {
-    logo = {
-      source = "nixos";
-      color = {
-        "1" = "31";
-        "2" = "90";
-        "3" = "31";
-        "4" = "90";
-        "5" = "31";
-        "6" = "90";
-      };
-    };
-    modules = [
-      "title"
-      "separator"
-      "os"
-      "host"
-      "kernel"
-      "uptime"
-      "packages"
-      "shell"
-      "display"
-      "de"
-      "wm"
-      "wmtheme"
-      "theme"
-      "icons"
-      "font"
-      "cursor"
-      "terminal"
-      "terminalfont"
-      "cpu"
-      "gpu"
-      "memory"
-      "swap"
-      "disk"
-      "localip"
-      "battery"
-      "poweradapter"
-      "locale"
-      "break"
-      "colors"
-    ];
-  };
 
   services.openssh.enable = true;
 }

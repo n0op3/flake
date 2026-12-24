@@ -22,6 +22,8 @@ let
       package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland;
     };
 
+    programs.dconf.enable = true;
+
     # use the
     # "${inputs.plugin.packages.${pkgs.stdenv.hostPlatform.system}.plugin}/lib/libplugin.so"
     # syntax here

@@ -30,6 +30,6 @@
 
   environment.variables.QT_QPA_PLATFORMTHEME = lib.mkForce "kvantum";
 
-  hjem.users.n0op3.xdg.data.files."icons/default".source =
+  hjem.users.n0op3.xdg.data.files."icons/Bibata-Modern-Ice".source =
     "${pkgs.bibata-cursors}/share/icons/Bibata-Modern-Ice";
 }
