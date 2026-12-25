@@ -46,14 +46,7 @@ let
         dhcpcd
         iwd
         bluetooth
-        regreet
-        pipewire
-        wireplumber
-        rtkit
-        mango
         eudev
-        hyprland
-        dconf
       ];
     };
 in

@@ -91,9 +91,6 @@
   services.rtkit.enable = true;
   users.groups.audio.gid = config.ids.gids.audio;
 
-  # desktop
-  programs.mango.enable = true;
-
   hardware.console.keyMap = "pl2";
 
   users.users."n0op3" = {
