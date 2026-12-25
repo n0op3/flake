@@ -1,5 +1,4 @@
-{ pkgs, ... }:
-{
+{ pkgs, ... }: {
   environment.systemPackages = with pkgs; [
     droidcam
     v4l-utils
@@ -7,7 +6,6 @@
     libreoffice
     vial
     libnotify
-    networkmanager_dmenu
     cloudflared
     fd
     russ

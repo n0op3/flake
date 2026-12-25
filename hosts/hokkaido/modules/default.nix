@@ -6,6 +6,7 @@
       ./cachix.nix
       ./brcmfmac-sleep-fix.nix
       ./keyd.nix
+      ./iwmenu.nix
       finix-display-manager
       finix-hyprland
       pipewire
