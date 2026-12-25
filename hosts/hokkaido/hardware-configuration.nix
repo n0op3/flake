@@ -16,6 +16,10 @@
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
+  boot.kernelParams = [
+    "hid_apple.swap_fn_leftctrl=1"
+    "hid_apple.swap_opt_cmd=1"
+  ];
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/4fa1b0c7-8004-4da1-8bd5-4d77a04fe7f6";
