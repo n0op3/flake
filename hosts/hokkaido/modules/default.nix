@@ -1,6 +1,6 @@
 {
     imports = [
         ./cachix.nix 
-        ./hibernation.nix
+        ./brcmfmac-sleep-fix.nix
     ];
 }
