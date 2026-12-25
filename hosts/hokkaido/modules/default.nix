@@ -8,6 +8,7 @@
       ./keyd.nix
       finix-display-manager
       finix-hyprland
+      finix-tlp
       pipewire
       wireplumber
       rtkit

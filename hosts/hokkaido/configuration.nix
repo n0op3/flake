@@ -112,10 +112,10 @@
   boot.initrd.kernelModules = [ "i915" ];
 
   environment.etc."zshenv".text = ''
-      if [ -z "$__ETC_PROFILE_SOURCED" ]; then
-          export __ETC_PROFILE_SOURCED=1
-          emulate sh -c '. /etc/profile'
-      fi
+    if [ -z "$__ETC_PROFILE_SOURCED" ]; then
+        export __ETC_PROFILE_SOURCED=1
+        emulate sh -c '. /etc/profile'
+    fi
   '';
 
   environment.systemPackages = with pkgs; [
