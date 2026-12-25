@@ -16,6 +16,9 @@ let
     esac
     trap '${modprobe} brcmfmac' EXIT
     ${modprobe} -r brcmfmac_wcc brcmfmac
+    for d in $(awk '/\*enabled/ {print $1}' /proc/acpi/wakeup); do
+      echo "$d" | sudo tee /proc/acpi/wakeup >/dev/null
+    done
     if [ "$state" = disk ]; then
       echo shutdown > /sys/power/disk
     fi
