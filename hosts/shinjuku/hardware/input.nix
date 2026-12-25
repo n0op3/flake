@@ -7,30 +7,6 @@
 
   hardware.opentabletdriver.enable = true;
 
-  services.keyd = {
-    enable = true;
-    keyboards = {
-      laptop = {
-        ids = [ "048d:c100:5d4326cd" ];
-        settings = {
-          main = {
-            capslock = "overload(meta, esc)";
-            esc = "capslock";
-          };
-          alt = {
-            h = "left";
-            j = "down";
-            k = "up";
-            l = "right";
-            a = "volumeup";
-            z = "volumedown";
-            x = "mute";
-          };
-        };
-      };
-    };
-  };
-
   services.udev.packages = with pkgs; [
     vial
     qmk-udev-rules
