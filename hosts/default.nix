@@ -9,7 +9,7 @@ let
 
       modules = [
         inputs.hjem.nixosModules.default
-        inputs.self.nixos.nh
+        inputs.self.modules.nixos.nh
         ./${hostName}
         {
           networking.hostName = hostName;

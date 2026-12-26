@@ -1,4 +1,10 @@
 let
+  xdg-data-dirs = { pkgs, ... }: [
+    "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
+    "/run/current-system/sw/share"
+    "/var/lib/flatpak/exports/share"
+    "$HOME/.local/share/flatpak/exports/share"
+  ];
   wlrRemote =
     { pkgs, ... }:
     pkgs.xdg-desktop-portal-wlr.overrideAttrs (old: {
@@ -45,12 +51,6 @@ let
     ];
 
     environment.variables = {
-      XDG_DATA_DIRS = [
-        "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
-        "/run/current-system/sw/share"
-        "/var/lib/flatpak/exports/share"
-        "$HOME/.local/share/flatpak/exports/share"
-      ];
       QML2_IMPORT_PATH = [
         "${pkgs.kdePackages.qt5compat}/lib/qt-6/qml"
       ];
@@ -123,6 +123,8 @@ in
 {
   flake.modules = {
     nixos.hyprland = { inputs, pkgs, ... }: {
+      imports = [ hyprland-common ];
+
       programs.hyprland.portalPackage =
         inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
 
@@ -133,6 +135,8 @@ in
         wantedBy = [ "graphical-session.target" ];
         serviceConfig.ExecStart = "${pkgs.hyprpolkitagent}/libexec/hyprpolkitagent";
       };
+
+      environment.sessionVariables.XDG_DATA_DIRS = xdg-data-dirs pkgs;
 
       services.pipewire = {
         enable = true;
@@ -172,7 +176,7 @@ in
 
       xdg.portal = {
         config.common.default = "*";
-        extraPortals = [ wlrRemote ];
+        extraPortals = [ (wlrRemote pkgs) ];
         config.hyprland = {
           default = [
             "hyprland"
@@ -182,6 +186,11 @@ in
         };
       };
     };
-    generic.finix-hyprland = hyprland-common;
+    generic.finix-hyprland = { pkgs, ... }: {
+      imports = [
+        hyprland-common
+      ];
+      environment.variables.XDG_DATA_DIRS = xdg-data-dirs pkgs;
+    };
   };
 }
