@@ -1,4 +1,4 @@
-{ ... }: {
+{
   boot.extraModprobeConfig = ''
     options iwlwifi power_save=0 power_level=0
     options iwlmvm power_scheme=1
@@ -31,6 +31,4 @@
       trustedInterfaces = [ "enp8s0" ];
     };
   };
-
-  programs.wireshark.enable = true;
 }
