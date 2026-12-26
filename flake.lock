@@ -130,6 +130,21 @@
         "type": "github"
       }
     },
+    "finix-community-modules": {
+      "locked": {
+        "lastModified": 1797697106,
+        "narHash": "sha256-yM4+nwXHhWuA5Ky5MwrL5O0p2XZnOw5hlFO4Z6i2uQ4=",
+        "owner": "finix-community",
+        "repo": "community-modules",
+        "rev": "439e7c453ce170ebdf164595b731311c72269374",
+        "type": "github"
+      },
+      "original": {
+        "owner": "finix-community",
+        "repo": "community-modules",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -742,6 +757,7 @@
         "blender-bin": "blender-bin",
         "fenix": "fenix",
         "finix": "finix",
+        "finix-community-modules": "finix-community-modules",
         "flake-parts": "flake-parts",
         "hjem": "hjem",
         "hyprland": "hyprland",

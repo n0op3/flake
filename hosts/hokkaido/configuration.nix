@@ -93,13 +93,13 @@
 
   hardware.console.keyMap = "pl2";
 
+  programs.nh.flake = "/home/n0op3/flake";
   users.users."n0op3" = {
     isNormalUser = true;
     extraGroups = [
       "wheel"
       "video"
       "audio"
-      config.services.seatd.group
     ];
   };
 

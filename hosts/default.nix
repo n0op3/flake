@@ -9,6 +9,7 @@ let
 
       modules = [
         inputs.hjem.nixosModules.default
+        inputs.self.nixos.nh
         ./${hostName}
         {
           networking.hostName = hostName;
@@ -29,25 +30,29 @@ let
       inherit (pkgs) lib;
       specialArgs = { inherit inputs system; };
 
-      modules = with inputs.finix.nixosModules; [
-        { nixpkgs.pkgs = inputs.nixpkgs.lib.mkDefault pkgs; }
-        inputs.hjem.finixModules.default
-        ./${hostName}
-        { networking.hostName = hostName; }
-        nix-daemon
-        chronyd
-        openssh
-        sysklogd
-        limine
-        sudo
-        polkit
-        getty
-        bash
-        dhcpcd
-        iwd
-        bluetooth
-        eudev
-      ];
+      modules =
+        with inputs.finix.nixosModules;
+        with inputs.finix-community-modules.nixosModules;
+        [
+          { nixpkgs.pkgs = inputs.nixpkgs.lib.mkDefault pkgs; }
+          inputs.hjem.finixModules.default
+          inputs.self.modules.generic.finix-nh
+          ./${hostName}
+          { networking.hostName = hostName; }
+          nix-daemon
+          chronyd
+          openssh
+          sysklogd
+          limine
+          sudo
+          polkit
+          getty
+          bash
+          dhcpcd
+          iwd
+          bluetooth
+          eudev
+        ];
     };
 in
 {
