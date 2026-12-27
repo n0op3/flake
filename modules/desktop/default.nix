@@ -1,10 +1,10 @@
 {
   imports = [
-    # ./messengers.nix
-    # ./other.nix
+    ./messengers.nix
+    ./other.nix
     ./terminal.nix
-    # ./media.nix
+    ./media.nix
     ./theming.nix
-    # ./utilities.nix
+    ./utilities.nix
   ];
 }

@@ -4,6 +4,7 @@
   imports = [
     inputs.self.modules.nixos.display-manager
     inputs.self.modules.nixos.hyprland
+    inputs.self.modules.nixos.shell
   ];
 
   documentation = {
