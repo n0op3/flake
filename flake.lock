@@ -800,11 +800,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797854173,
-        "narHash": "sha256-HBgW0lgd946l2eJuYI5+7TGUfp0MXpGPvKeDBHYi95E=",
+        "lastModified": 1798376409,
+        "narHash": "sha256-xawX/tkLKVy/n4auYxSa+fLpdkopF6H2eu7cf4cyYmM=",
         "owner": "lullabyX",
         "repo": "sone",
-        "rev": "e7e94e5416f2f9a1de5da16bf83e407ada98d8cd",
+        "rev": "079f179ecea0ccf1e72399c1d99df8d2262b10ac",
         "type": "github"
       },
       "original": {
