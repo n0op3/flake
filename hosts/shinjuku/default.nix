@@ -3,7 +3,6 @@
     ./hardware
     ./configuration.nix
     ../../homes/n0op3/home.nix
-
     ./modules
     ../../modules/domains/system.nix
     ../../modules/desktop
