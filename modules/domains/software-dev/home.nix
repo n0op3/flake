@@ -1,15 +1,7 @@
 { pkgs, ... }: {
-  imports = [
-    ./gamedev.nix
-    ./webdev.nix
-  ];
-
   environment.systemPackages = with pkgs; [
     # Additional editors
-    vscode
-    vscode-extensions.vadimcn.vscode-lldb
     glrnvim
-    jujutsu
 
     # Toolchains
     gcc
@@ -23,8 +15,10 @@
     go
     python3
     android-tools
+    nodejs
 
     # Utilities
+    jujutsu
     git-credential-manager
     git-filter-repo
     github-cli
