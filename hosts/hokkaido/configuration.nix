@@ -1,15 +1,6 @@
 { config, pkgs, ... }: {
   finit.runlevel = 3;
   finit.services.nix-daemon.environment.CURL_CA_BUNDLE = config.security.pki.caBundle;
-  services.nix-daemon.enable = true;
-  services.nix-daemon.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  services.nix-daemon.settings.trusted-users = [
-    "root"
-    "@wheel"
-  ];
 
   services.eudev.enable = true;
   services.elogind.enable = true;

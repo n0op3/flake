@@ -10,6 +10,7 @@ let
       modules = [
         inputs.hjem.nixosModules.default
         inputs.self.modules.nixos.nh
+        inputs.self.modules.nixos.nix
         ./${hostName}
         {
           networking.hostName = hostName;
@@ -37,6 +38,7 @@ let
           { nixpkgs.pkgs = inputs.nixpkgs.lib.mkDefault pkgs; }
           inputs.hjem.finixModules.default
           inputs.self.modules.generic.finix-nh
+          inputs.self.modules.generic.finix-nix
           ./${hostName}
           { networking.hostName = hostName; }
           nix-daemon
