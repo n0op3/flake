@@ -4,7 +4,6 @@
     ./other.nix
     ./terminal.nix
     ./media.nix
-    ./theming.nix
     ./utilities.nix
   ];
 }
