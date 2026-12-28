@@ -1,5 +1,17 @@
 {
   time.timeZone = "Europe/Warsaw";
+  programs.nh.flake = "/home/n0op3/flake";
+
+  documentation = {
+    man = {
+      enable = true;
+      cache.enable = true;
+    };
+
+    nixos.enable = false;
+    doc.enable = false;
+    info.enable = false;
+  };
 
   security.pam.services = {
     greetd.enableGnomeKeyring = true;

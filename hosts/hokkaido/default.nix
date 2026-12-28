@@ -1,5 +1,7 @@
-{
-  imports = [
+{ inputs, ... }: {
+  imports = with inputs.self.modules.generic; [
+    terminal
+
     ./hardware-configuration.nix
     ./configuration.nix
     ./modules
