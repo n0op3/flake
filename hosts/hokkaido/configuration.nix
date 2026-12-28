@@ -127,7 +127,6 @@
     firefox
     (lib.hiPrio (
       writeShellScriptBin "finix-rebuild" ''
-        set -e
         exec ${nixos-rebuild}/bin/nixos-rebuild $@
       ''
     ))
