@@ -1,6 +1,4 @@
 { pkgs, ... }: {
-  imports = [ ../hjem.nix ];
-
   users.users.n0op3 = {
     isNormalUser = true;
     extraGroups = [
