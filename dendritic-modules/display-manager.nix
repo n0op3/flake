@@ -1,5 +1,5 @@
 let
-    greetd = { pkgs, ... }: {
+  greetd = { pkgs, ... }: {
     services.greetd = {
       enable = true;
       settings = {
@@ -13,7 +13,7 @@ let
 in
 {
   flake.modules = {
-      nixos.display-manager = greetd;
-      generic.finix-display-manager = greetd;
+    nixos.display-manager = greetd;
+    generic.finix-display-manager = greetd;
   };
 }
