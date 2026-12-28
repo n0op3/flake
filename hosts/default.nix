@@ -7,10 +7,11 @@ let
         inherit inputs system;
       };
 
-      modules = [
+      modules = with inputs.self.modules.nixos; [
         inputs.hjem.nixosModules.default
-        inputs.self.modules.nixos.nh
-        inputs.self.modules.nixos.nix
+        nh
+        nix
+        cleanup
         ./${hostName}
         {
           networking.hostName = hostName;
@@ -34,11 +35,13 @@ let
       modules =
         with inputs.finix.nixosModules;
         with inputs.finix-community-modules.nixosModules;
+        with inputs.self.modules.generic;
         [
           { nixpkgs.pkgs = inputs.nixpkgs.lib.mkDefault pkgs; }
           inputs.hjem.finixModules.default
-          inputs.self.modules.generic.finix-nh
-          inputs.self.modules.generic.finix-nix
+          finix-nh
+          finix-nix
+          finix-cleanup
           ./${hostName}
           { networking.hostName = hostName; }
           nix-daemon
