@@ -27,6 +27,6 @@ in
         style = "kvantum";
       };
     };
-    generic.finix-theming = pkgs: (common-theming pkgs);
+    generic.finix-theming = common-theming;
   };
 }
