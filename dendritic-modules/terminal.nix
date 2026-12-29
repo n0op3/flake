@@ -55,6 +55,12 @@ in
       zip
       killall
       efibootmgr
+      cloudflared
+      fd
+      russ
+      tuxedo
+      pamixer
+      pulseaudio
     ];
   };
 }

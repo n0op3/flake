@@ -5,6 +5,8 @@
       imports = [
         inputs.flake-parts.flakeModules.modules
         (inputs.import-tree ./dendritic-modules)
+        (inputs.import-tree ./profiles)
+        (inputs.import-tree ./homes)
         ./hosts
       ];
       systems = [ "x86_64-linux" ];

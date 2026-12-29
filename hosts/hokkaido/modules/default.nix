@@ -3,7 +3,6 @@
     with inputs.finix.nixosModules;
     with inputs.self.modules.generic;
     [
-      ./cachix.nix
       ./brcmfmac-sleep-fix.nix
       ./keyd.nix
       ./iwmenu.nix

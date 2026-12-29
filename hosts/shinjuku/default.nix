@@ -1,13 +1,16 @@
-{
-  imports = [
-    ./hardware
-    ./configuration.nix
-    ../../homes/rem/home.nix
-    ./modules
-    ../../modules/domains/system.nix
-    ../../modules/desktop
-    ../../modules/domains/home.nix
-  ];
+{ inputs, ... }: {
+  imports =
+    with inputs.self.modules.generic;
+    with inputs.self.modules.nixos;
+    [
+      homes-rem
+      profile-laptop
+      ./hardware
+      ./configuration.nix
+      ./modules
+      ../../modules/domains/system.nix
+      ../../modules/domains/home.nix
+    ];
 
   system.stateVersion = "25.11";
 }

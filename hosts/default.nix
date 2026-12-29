@@ -7,11 +7,8 @@ let
         inherit inputs system;
       };
 
-      modules = with inputs.self.modules.nixos; [
+      modules = [
         inputs.hjem.nixosModules.default
-        nh
-        nix
-        cleanup
         ./${hostName}
         {
           networking.hostName = hostName;
@@ -32,32 +29,12 @@ let
       inherit (pkgs) lib;
       specialArgs = { inherit inputs system; };
 
-      modules =
-        with inputs.finix.nixosModules;
-        with inputs.finix-community-modules.nixosModules;
-        with inputs.self.modules.generic;
-        [
-          { nixpkgs.pkgs = inputs.nixpkgs.lib.mkDefault pkgs; }
-          inputs.hjem.finixModules.default
-          finix-nh
-          finix-nix
-          finix-cleanup
-          ./${hostName}
-          { networking.hostName = hostName; }
-          nix-daemon
-          chronyd
-          openssh
-          sysklogd
-          limine
-          sudo
-          polkit
-          getty
-          bash
-          dhcpcd
-          iwd
-          bluetooth
-          eudev
-        ];
+      modules = [
+        { nixpkgs.pkgs = inputs.nixpkgs.lib.mkDefault pkgs; }
+        { networking.hostName = hostName; }
+        inputs.hjem.finixModules.default
+        ./${hostName}
+      ];
     };
 in
 {

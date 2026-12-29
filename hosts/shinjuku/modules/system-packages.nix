@@ -3,12 +3,14 @@
   environment.systemPackages = with pkgs; [
     (btop.override { cudaSupport = true; })
     util-linux
+    v4l-utils
+    droidcam
+    vial
     imagemagick
     yazi
     vulkan-tools
     vulkan-loader
     powertop
-    cachix
     bandwhich
     wineWow64Packages.stable
     winetricks
