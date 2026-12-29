@@ -13,7 +13,7 @@ let
         src = fetchFromGitHub {
           owner = "nicbat";
           repo = "tui-timer";
-          rev = "main";
+          rev = "7d2dd212bb0b064e192adb1a2194c7dc89993d5a";
           hash = "sha256-LrmihbiZiWb+AeQ5wQvpYe0ynONhMBXDOcQ3u0sBlxU=";
         };
         cargoHash = "sha256-rKwe/7vHcoE8EANLt7QnuOfxr5olj7X9tr8AtXdjBsc=";
