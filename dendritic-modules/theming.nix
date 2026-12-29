@@ -1,6 +1,6 @@
 let
   common-theming = { inputs, pkgs, ... }: {
-    hjem.users.n0op3.xdg.data.files."icons/Bibata-Modern-Ice".source =
+    hjem.users.rem.xdg.data.files."icons/Bibata-Modern-Ice".source =
       "${pkgs.bibata-cursors}/share/icons/Bibata-Modern-Ice";
 
     environment.systemPackages = with pkgs; [

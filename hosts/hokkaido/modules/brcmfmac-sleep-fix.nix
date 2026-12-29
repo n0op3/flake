@@ -40,7 +40,7 @@ in
       (arg: {
         command = "${brcmfmacSuspensionWrapper}";
         args = [ arg ];
-        users = [ "n0op3" ];
+        users = [ "rem" ];
         requirePassword = false;
       })
       [

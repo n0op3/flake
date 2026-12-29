@@ -33,12 +33,12 @@ let
     # use the
     # "${inputs.plugin.packages.${pkgs.stdenv.hostPlatform.system}.plugin}/lib/libplugin.so"
     # syntax here
-    hjem.users.n0op3.xdg.config.files."hypr/nix-plugins.lua".text = ''
+    hjem.users.rem.xdg.config.files."hypr/nix-plugins.lua".text = ''
       return {
       }
     '';
 
-    hjem.users.n0op3.xdg.data.files."hyprland/stubs".source = "${
+    hjem.users.rem.xdg.data.files."hyprland/stubs".source = "${
       inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.hyprland
     }/share/hypr/stubs";
 

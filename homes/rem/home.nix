@@ -1,5 +1,5 @@
 { pkgs, ... }: {
-  users.users.n0op3 = {
+  users.users.rem = {
     isNormalUser = true;
     extraGroups = [
       "wheel"
@@ -17,5 +17,5 @@
     shell = pkgs.zsh;
   };
 
-  hjem.users.n0op3.enable = true;
+  hjem.users.rem.enable = true;
 }

@@ -2,7 +2,7 @@
   imports = [
     ./hardware
     ./configuration.nix
-    ../../homes/n0op3/home.nix
+    ../../homes/rem/home.nix
     ./modules
     ../../modules/domains/system.nix
     ../../modules/desktop

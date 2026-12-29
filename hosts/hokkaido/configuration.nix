@@ -84,8 +84,8 @@
 
   hardware.console.keyMap = "pl2";
 
-  programs.nh.flake = "/home/n0op3/kessho";
-  users.users."n0op3" = {
+  programs.nh.flake = "/home/rem/kessho";
+  users.users."rem" = {
     isNormalUser = true;
     extraGroups = [
       "wheel"
