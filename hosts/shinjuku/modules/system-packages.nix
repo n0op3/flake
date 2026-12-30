@@ -2,6 +2,7 @@
 {
   environment.systemPackages = with pkgs; [
     (btop.override { cudaSupport = true; })
+    cloudflared
     util-linux
     v4l-utils
     droidcam

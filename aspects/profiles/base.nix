@@ -13,15 +13,19 @@ in
   flake.modules.nixos.profile-base =
     { inputs, ... }:
     {
-      imports = with inputs.self.modules.nixos; [
-        base-pkgs
+      imports =
+        with inputs.self.modules.generic;
+        with inputs.self.modules.nixos;
+        [
+          base-pkgs
 
-        nix
-        cachix
-        nh
-        shell
-        cleanup
-      ];
+          nix
+          cachix
+          nh
+          shell
+          cleanup
+          sysadmin
+        ];
     };
   flake.modules.generic.finix-profile-base =
     { inputs, ... }:
@@ -37,6 +41,8 @@ in
           finix-nh
           finix-shell
           finix-cleanup
+
+          sysadmin
 
           nix-daemon
           chronyd

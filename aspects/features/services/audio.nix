@@ -1,6 +1,15 @@
+let
+  common-pkgs = { pkgs, ... }: {
+    environment.systemPackages = with pkgs; [
+      pamixer
+      pulseaudio
+    ];
+  };
+in
 {
   flake.modules = {
     nixos.audio = {
+      imports = [ common-pkgs ];
       services.pipewire = {
         alsa.enable = true;
         pulse.enable = true;
@@ -16,6 +25,7 @@
       }:
       {
         imports = with inputs.finix.nixosModules; [
+          common-pkgs
           pipewire
           wireplumber
         ];

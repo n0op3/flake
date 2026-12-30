@@ -20,47 +20,25 @@ let
         nativeBuildInputs = [ pkg-config ];
       }
     ) { });
-in
-{
-  flake.modules.generic.terminal = { inputs, pkgs, ... }: {
+  desktop-apps = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
-      kitty
-      starship
-      jj-starship
-      stow
-      microfetch
-      onefetch
-      (tui-timer pkgs)
-      file
-      vim
-      iw
-      wget
-      fzf
-      ripgrep
-      inputs.kawaru.packages.${pkgs.stdenv.hostPlatform.system}.default
-      lsd
-      zoxide
-      bat
-      tmux
-      unzip
-      duf
-      gdu
-      trash-cli
-      usbutils
-      smartmontools
-      tree
-      man-pages
-      man-pages-posix
-      tldr
-      zip
-      killall
-      efibootmgr
-      cloudflared
-      fd
+      anki
+      libnotify
+      qalculate-gtk
       russ
       tuxedo
-      pamixer
-      pulseaudio
+      (tui-timer pkgs)
+      (makeDesktopItem {
+        name = "iwmenu";
+        desktopName = "Networks";
+        exec = "${iwmenu}/bin/iwmenu --launcher rofi";
+        icon = "applications-network";
+        terminal = false;
+        categories = [ "Network" ];
+      })
     ];
   };
+in
+{
+  flake.modules.generic.desktop-apps = desktop-apps;
 }
