@@ -20,7 +20,7 @@
           wireplumber
         ];
 
-        finit.cgroups.cpu.system = {
+        finit.cgroups.system = {
           "cpu.weight" = 100;
         };
 

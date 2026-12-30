@@ -12,8 +12,11 @@ in
       };
       services.gnome.gnome-keyring.enable = true;
     };
-    generic.finix-keyring = {
-      imports = [ common-keyring ];
+    generic.finix-keyring = { inputs, ... }: {
+      imports = [
+        inputs.finix.nixosModules.gnome-keyring
+        common-keyring
+      ];
       programs.gnome-keyring.enable = true;
     };
   };

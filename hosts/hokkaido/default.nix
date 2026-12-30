@@ -1,10 +1,11 @@
 { inputs, ... }: {
   imports = with inputs.self.modules.generic; [
-    terminal
+    finix-profile-laptop
+    finix-keyring
+    homes-rem
 
     ./hardware-configuration.nix
     ./configuration.nix
     ./modules
-    ../../modules/domains/software-dev/rust.nix
   ];
 }

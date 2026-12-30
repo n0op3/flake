@@ -2,13 +2,6 @@
   finit.runlevel = 3;
   finit.services.nix-daemon.environment.CURL_CA_BUNDLE = config.security.pki.caBundle;
 
-  services.eudev.enable = true;
-  services.elogind.enable = true;
-  services.dbus.enable = true;
-  services.sysklogd.enable = true;
-  services.polkit.enable = true;
-  services.chrony.enable = true;
-
   programs.sudo.enable = true;
   programs.bash.enable = true;
 
@@ -44,8 +37,6 @@
   programs.resolvconf.settings.libc_restart = "true";
 
   services.iwd.enable = true;
-
-  services.bluetooth.enable = true;
 
   time.timeZone = "Europe/Warsaw";
   i18n.defaultLocale = "en_US.UTF-8";

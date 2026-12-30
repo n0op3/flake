@@ -186,9 +186,11 @@ in
         };
       };
     };
-    generic.finix-hyprland = { pkgs, ... }: {
-      imports = [
+    generic.finix-hyprland = { inputs, pkgs, ... }: {
+      imports = with inputs.finix.nixosModules; [
         hyprland-common
+        hyprland
+        dconf
       ];
       environment.variables.XDG_DATA_DIRS = xdg-data-dirs pkgs;
     };

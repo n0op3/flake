@@ -20,13 +20,15 @@ in
       imports = [ common-cachix ];
       nix.settings = nix-settings;
     };
-    generic.finix-cachix = {
+    generic.finix-cachix = { lib, ... }: {
       imports = [ common-cachix ];
-      services.nix-daemon.settings = {
-        imports = [ nix-settings ];
-        substituters = [ "https://finix.cachix.org" ];
-        trusted-public-keys = [ "finix.cachix.org-1:0ejikHDeCp0UErsduUUHcg9IJczY2/h2e5132Z/As/c=" ];
-      };
+      services.nix-daemon.settings = lib.mkMerge [
+        nix-settings
+        {
+          substituters = [ "https://finix.cachix.org" ];
+          trusted-public-keys = [ "finix.cachix.org-1:0ejikHDeCp0UErsduUUHcg9IJczY2/h2e5132Z/As/c=" ];
+        }
+      ];
     };
   };
 }

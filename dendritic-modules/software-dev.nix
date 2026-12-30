@@ -19,11 +19,6 @@ let
       nodejs
 
       # Utilities
-      jujutsu
-      git
-      git-credential-manager
-      git-filter-repo
-      github-cli
       bear
       gdb
       just

@@ -4,6 +4,7 @@
     {
       imports = with inputs.self.modules.nixos; [
         profile-desktop
+        bluetooth
         tlp
       ];
     };
@@ -12,6 +13,7 @@
     {
       imports = with inputs.self.modules.generic; [
         finix-profile-desktop
+        finix-bluetooth
         finix-tlp
       ];
     };
