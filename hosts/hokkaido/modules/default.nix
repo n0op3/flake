@@ -5,7 +5,6 @@
     [
       ./brcmfmac-sleep-fix.nix
       ./keyd.nix
-      ./iwmenu.nix
       rtkit
     ];
 }
