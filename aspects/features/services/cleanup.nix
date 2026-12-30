@@ -7,11 +7,11 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.cleanup = {
+  aspects = {
+    nixos.features.cleanup = {
       imports = [ common-cleanup ];
       boot.tmp.cleanOnBoot = true;
     };
-    generic.finix-cleanup = common-cleanup;
+    finix.features.cleanup = common-cleanup;
   };
 }

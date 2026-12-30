@@ -1,5 +1,5 @@
 let
-  browser = { pkgs, ... }: {
+  browsers = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       firefox-bin
       ungoogled-chromium
@@ -8,5 +8,5 @@ let
   };
 in
 {
-  flake.modules.generic.browser = browser;
+  aspects.generic.features.browsers = browsers;
 }

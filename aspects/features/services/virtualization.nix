@@ -1,6 +1,6 @@
 {
-  flake.modules = {
-    nixos.virtualization = { lib, pkgs, ... }: {
+  aspects = {
+    nixos.features.virtualization = { lib, pkgs, ... }: {
       programs.virt-manager.enable = true;
       systemd.services.libvirt-guests.enable = false;
       virtualisation.spiceUSBRedirection.enable = true;

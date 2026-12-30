@@ -16,5 +16,5 @@ let
   };
 in
 {
-  flake.modules.generic.media-apps = media-apps;
+  aspects.generic.features.media-apps = media-apps;
 }

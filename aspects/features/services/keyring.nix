@@ -4,15 +4,15 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.keyring = {
+  aspects = {
+    nixos.features.keyring = {
       imports = [ common-keyring ];
       security.pam.services = {
         greetd.enableGnomeKeyring = true;
       };
       services.gnome.gnome-keyring.enable = true;
     };
-    generic.finix-keyring = { inputs, ... }: {
+    finix.features.keyring = { inputs, ... }: {
       imports = [
         inputs.finix.nixosModules.gnome-keyring
         common-keyring

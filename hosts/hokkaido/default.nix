@@ -1,8 +1,8 @@
-{ inputs, ... }: {
-  imports = with inputs.self.modules.generic; [
-    finix-profile-laptop
+{ aspects, ... }: {
+  imports = with aspects.generic; [
+    finix.profiles.laptop
     finix-keyring
-    homes-rem
+    users.rem
 
     ./hardware-configuration.nix
     ./configuration.nix

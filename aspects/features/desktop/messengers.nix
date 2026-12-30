@@ -9,5 +9,5 @@ let
   };
 in
 {
-  flake.modules.generic.messaging-apps = messaging-apps;
+  aspects.generic.features.messaging-apps = messaging-apps;
 }

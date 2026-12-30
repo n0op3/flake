@@ -16,5 +16,5 @@ let
   };
 in
 {
-  flake.modules.generic.sysadmin.imports = [ sysadmin-pkgs ];
+  aspects.generic.features.sysadmin.imports = [ sysadmin-pkgs ];
 }

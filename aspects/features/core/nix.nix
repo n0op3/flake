@@ -11,12 +11,12 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.nix.nix = {
+  aspects = {
+    nixos.features.nix.nix = {
       daemon.enable = true;
       settings = common-nix-settings;
     };
-    generic.finix-nix = {
+    finix.features.nix = {
       services.nix-daemon = {
         enable = true;
         settings = common-nix-settings;

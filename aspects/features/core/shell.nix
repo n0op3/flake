@@ -45,8 +45,8 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.shell = {
+  aspects = {
+    nixos.features.shell = {
       imports = [ common-pkgs ];
 
       programs.zsh.enable = true;
@@ -56,6 +56,6 @@ in
         defaultEditor = true;
       };
     };
-    generic.finix-shell.imports = [ common-pkgs ];
+    finix.features.shell.imports = [ common-pkgs ];
   };
 }

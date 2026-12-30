@@ -7,5 +7,5 @@ let
   };
 in
 {
-  flake.modules.generic.engineering = engineering-pkgs;
+  aspects.generic.features.engineering = engineering-pkgs;
 }

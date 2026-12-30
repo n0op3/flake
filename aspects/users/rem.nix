@@ -1,5 +1,5 @@
 {
-  flake.modules.generic.homes-rem = { pkgs, ... }: {
+  aspects.generic.users.rem = { pkgs, ... }: {
     programs.nh.flake = "/home/rem/kessho";
     hjem.users.rem.enable = true;
     users.users.rem = {

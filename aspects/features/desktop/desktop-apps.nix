@@ -41,5 +41,5 @@ let
   };
 in
 {
-  flake.modules.generic.desktop-apps = desktop-apps;
+  aspects.generic.features.desktop-apps = desktop-apps;
 }

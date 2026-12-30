@@ -1,10 +1,11 @@
-{ inputs, ... }:
+{ inputs, config, ... }:
 let
   mkNixOSHost =
     { hostName, system }:
     inputs.nixpkgs.lib.nixosSystem {
       specialArgs = {
         inherit inputs system;
+        inherit (config) aspects;
       };
 
       modules = [
@@ -27,7 +28,10 @@ let
     in
     inputs.finix.lib.finixSystem {
       inherit (pkgs) lib;
-      specialArgs = { inherit inputs system; };
+      specialArgs = {
+        inherit inputs system;
+        inherit (config) aspects;
+      };
 
       modules = [
         { nixpkgs.pkgs = inputs.nixpkgs.lib.mkDefault pkgs; }

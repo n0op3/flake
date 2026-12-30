@@ -15,12 +15,12 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.cachix = {
+  aspects = {
+    nixos.features.cachix = {
       imports = [ common-cachix ];
       nix.settings = nix-settings;
     };
-    generic.finix-cachix = { lib, ... }: {
+    finix.features.cachix = { lib, ... }: {
       imports = [ common-cachix ];
       services.nix-daemon.settings = lib.mkMerge [
         nix-settings

@@ -12,9 +12,9 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.display-manager = display-manager;
-    generic.finix-display-manager = { inputs, ... }: {
+  aspects = {
+    nixos.features.display-manager = display-manager;
+    finix.features.display-manager = { inputs, ... }: {
       imports = [
         inputs.finix.nixosModules.greetd
         display-manager

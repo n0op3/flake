@@ -1,7 +1,7 @@
 { inputs, ... }: {
   imports =
     with inputs.finix.nixosModules;
-    with inputs.self.modules.generic;
+    with aspects.generic;
     [
       ./brcmfmac-sleep-fix.nix
       ./keyd.nix

@@ -22,5 +22,5 @@ let
   };
 in
 {
-  flake.modules.nixos.gaming = gaming;
+  aspects.nixos.features.gaming = gaming;
 }

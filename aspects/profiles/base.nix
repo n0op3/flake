@@ -10,12 +10,12 @@ let
   };
 in
 {
-  flake.modules.nixos.profile-base =
-    { inputs, ... }:
+  aspects.nixos.profiles.base =
+    { aspects, ... }:
     {
       imports =
-        with inputs.self.modules.generic;
-        with inputs.self.modules.nixos;
+        with aspects.generic.features;
+        with aspects.nixos.features;
         [
           base-pkgs
 
@@ -27,20 +27,21 @@ in
           sysadmin
         ];
     };
-  flake.modules.generic.finix-profile-base =
-    { inputs, ... }:
+  aspects.finix.profiles.base =
+    { inputs, aspects, ... }:
     {
       imports =
         with inputs.finix.nixosModules;
-        with inputs.self.modules.generic;
+        with aspects.generic.features;
+        with aspects.finix.features;
         [
           base-pkgs
 
-          finix-nix
-          finix-cachix
-          finix-nh
-          finix-shell
-          finix-cleanup
+          nix
+          cachix
+          nh
+          shell
+          cleanup
 
           sysadmin
 

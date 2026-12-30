@@ -1,12 +1,14 @@
-{ inputs, ... }: {
+{ aspects, ... }: {
   system.stateVersion = "27.05";
 
   imports =
-    with inputs.self.modules.generic;
-    with inputs.self.modules.nixos;
+    with aspects.generic;
+    with aspects.generic.features;
+    with aspects.nixos;
+    with aspects.nixos.features;
     [
-      homes-rem
-      profile-laptop
+      users.rem
+      profiles.laptop
       keyring
       activity-watch
       gaming

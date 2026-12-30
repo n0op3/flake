@@ -18,8 +18,8 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.music-prod = { inputs, pkgs, ... }: {
+  aspects = {
+    nixos.features.music-prod = { inputs, pkgs, ... }: {
       imports = [
         inputs.musnix.nixosModules.musnix
         music-pkgs

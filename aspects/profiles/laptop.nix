@@ -1,20 +1,26 @@
 {
-  flake.modules.nixos.profile-laptop =
-    { inputs, ... }:
+  aspects.nixos.profiles.laptop =
+    { aspects, ... }:
     {
-      imports = with inputs.self.modules.nixos; [
-        profile-desktop
-        bluetooth
-        tlp
-      ];
+      imports =
+        with aspects.nixos;
+        with aspects.nixos.features;
+        [
+          profiles.desktop
+          bluetooth
+          tlp
+        ];
     };
-  flake.modules.generic.finix-profile-laptop =
-    { inputs, ... }:
+  aspects.finix.profiles.laptop =
+    { aspects, ... }:
     {
-      imports = with inputs.self.modules.generic; [
-        finix-profile-desktop
-        finix-bluetooth
-        finix-tlp
-      ];
+      imports =
+        with aspects.finix;
+        with aspects.finix.features;
+        [
+          profiles.desktop
+          bluetooth
+          tlp
+        ];
     };
 }

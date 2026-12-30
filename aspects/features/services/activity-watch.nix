@@ -40,5 +40,5 @@ let
   };
 in
 {
-  flake.modules.nixos.activity-watch = activity-watch;
+  aspects.nixos.features.activity-watch = activity-watch;
 }

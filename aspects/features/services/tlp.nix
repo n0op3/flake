@@ -24,9 +24,9 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.tlp = tlp;
-    generic.finix-tlp = { inputs, ... }: {
+  aspects = {
+    nixos.features.tlp = tlp;
+    finix.features.tlp = { inputs, ... }: {
       imports = [
         inputs.finix.nixosModules.tlp
         tlp

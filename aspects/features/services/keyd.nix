@@ -26,9 +26,9 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.keyd = keyd;
-    generic.finix-keyd = { inputs, ... }: {
+  aspects = {
+    nixos.features.keyd = keyd;
+    finix.features.keyd = { inputs, ... }: {
       imports = [
         inputs.finix.nixosModules.keyd
         keyd

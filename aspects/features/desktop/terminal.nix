@@ -1,5 +1,5 @@
 {
-  flake.modules.generic.terminal = { inputs, pkgs, ... }: {
+  aspects.generic.features.terminal = { inputs, pkgs, ... }: {
     environment.systemPackages = with pkgs; [
       kitty
     ];

@@ -1,16 +1,16 @@
 {
-  flake.modules.nixos.bluetooth = {
+  aspects.nixos.features.bluetooth = {
     hardware.bluetooth = {
       enable = true;
       powerOnBoot = false;
     };
   };
-  flake.modules.generic.finix-bluetooth =
+  aspects.finix.features.bluetooth =
     { inputs, ... }:
     {
       imports =
         with inputs.finix.nixosModules;
-        with inputs.self.modules.generic;
+        with aspects.generic;
         [
           bluetooth
         ];

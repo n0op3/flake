@@ -7,8 +7,8 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.audio = {
+  aspects = {
+    nixos.features.audio = {
       imports = [ common-pkgs ];
       services.pipewire = {
         alsa.enable = true;
@@ -16,7 +16,7 @@ in
       };
     };
     # source: https://finix-community.github.io/finix/configuring.html#Running-pipewire-wireplumber-and-pipewire-pulse
-    generic.finix-audio =
+    finix.features.audio =
       {
         inputs,
         lib,

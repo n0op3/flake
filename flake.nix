@@ -1,20 +1,20 @@
 {
   outputs =
-    inputs@{ flake-parts, ... }:
-    flake-parts.lib.mkFlake { inherit inputs; } {
-      imports = [
-        inputs.flake-parts.flakeModules.modules
+    inputs:
+    (inputs.nixpkgs.lib.evalModules {
+      specialArgs = { inherit inputs; };
+      modules = [
         (inputs.import-tree ./aspects)
+        ./lib/options/aspects.nix
+        ./lib/options/outputs.nix
         ./hosts
       ];
-      systems = [ "x86_64-linux" ];
-    };
+    }).config.flake;
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     finix.url = "github:finix-community/finix/main";
     finix-community-modules.url = "github:finix-community/community-modules";
-    flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
 
     hjem = {

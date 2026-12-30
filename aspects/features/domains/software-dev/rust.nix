@@ -59,8 +59,8 @@ let
     };
 in
 {
-  flake.modules = {
-    nixos.rust = common-rust;
-    generic.finix-rust = common-rust;
+  aspects = {
+    nixos.features.rust = common-rust;
+    finix.features.rust = common-rust;
   };
 }

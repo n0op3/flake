@@ -37,17 +37,17 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.software-dev = { inputs, ... }: {
+  aspects = {
+    nixos.features.software-dev = { aspects, ... }: {
       imports = [
-        inputs.self.modules.nixos.rust
+        aspects.nixos.features.rust
         common-pkgs
       ];
       services.syncthing.enable = true;
     };
-    generic.finix-software-dev = { inputs, ... }: {
+    finix.features.software-dev = { aspects, ... }: {
       imports = [
-        inputs.self.modules.generic.finix-rust
+        aspects.finix.features.rust
         common-pkgs
       ];
     };

@@ -12,8 +12,7 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.cybersec = cybersec-pkgs;
-    generic.finix-cybersec = cybersec-pkgs;
+  aspects = {
+    generic.features.cybersec = cybersec-pkgs;
   };
 }

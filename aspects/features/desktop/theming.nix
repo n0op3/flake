@@ -17,8 +17,8 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.theming = { inputs, pkgs, ... }: {
+  aspects = {
+    nixos.features.theming = { inputs, pkgs, ... }: {
       imports = [ common-theming ];
 
       qt = {
@@ -27,6 +27,6 @@ in
         style = "kvantum";
       };
     };
-    generic.finix-theming = common-theming;
+    finix.features.theming = common-theming;
   };
 }

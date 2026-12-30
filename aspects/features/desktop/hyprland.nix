@@ -121,8 +121,8 @@ let
   };
 in
 {
-  flake.modules = {
-    nixos.hyprland = { inputs, pkgs, ... }: {
+  aspects = {
+    nixos.features.hyprland = { inputs, pkgs, ... }: {
       imports = [ hyprland-common ];
 
       programs.hyprland.portalPackage =
@@ -186,7 +186,7 @@ in
         };
       };
     };
-    generic.finix-hyprland = { inputs, pkgs, ... }: {
+    finix.features.hyprland = { inputs, pkgs, ... }: {
       imports = with inputs.finix.nixosModules; [
         hyprland-common
         hyprland

@@ -1,7 +1,7 @@
 let
-  generic-modules = { inputs, ... }: {
-    imports = with inputs.self.modules.generic; [
-      browser
+  generic-modules = { aspects, ... }: {
+    imports = with aspects.generic.features; [
+      browsers
       terminal
       desktop-apps
       media-apps
@@ -11,33 +11,39 @@ let
   };
 in
 {
-  flake.modules.nixos.profile-desktop =
-    { inputs, ... }:
+  aspects.nixos.profiles.desktop =
+    { aspects, ... }:
     {
-      imports = with inputs.self.modules.nixos; [
-        generic-modules
+      imports =
+        with aspects.nixos;
+        with aspects.nixos.features;
+        [
+          generic-modules
 
-        profile-base
-        display-manager
-        audio
-        hyprland
-        theming
-        keyd
-      ];
+          profiles.base
+          display-manager
+          audio
+          hyprland
+          theming
+          keyd
+        ];
     };
 
-  flake.modules.generic.finix-profile-desktop =
-    { inputs, ... }:
+  aspects.finix.profiles.desktop =
+    { aspects, ... }:
     {
-      imports = with inputs.self.modules.generic; [
-        generic-modules
+      imports =
+        with aspects.finix;
+        with aspects.finix.features;
+        [
+          generic-modules
 
-        finix-profile-base
-        finix-display-manager
-        finix-hyprland
-        finix-theming
-        finix-audio
-        finix-keyd
-      ];
+          profiles.base
+          display-manager
+          hyprland
+          theming
+          audio
+          keyd
+        ];
     };
 }

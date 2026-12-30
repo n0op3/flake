@@ -26,5 +26,5 @@ let
   };
 in
 {
-  flake.modules.generic.graphics-design = graphics-pkgs;
+  aspects.generic.features.graphics-design = graphics-pkgs;
 }

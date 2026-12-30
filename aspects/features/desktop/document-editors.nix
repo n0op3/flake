@@ -7,5 +7,5 @@ let
   };
 in
 {
-  flake.modules.generic.document-editors = document-editors;
+  aspects.generic.features.document-editors = document-editors;
 }
