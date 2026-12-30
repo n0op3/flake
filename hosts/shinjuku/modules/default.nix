@@ -1,6 +1,5 @@
-{ inputs, ... }: {
-  imports = with inputs.self.modules.nixos; [
-    activity-watch
+{
+  imports = [
     ./boot.nix
     ./nix
     ./keyd.nix

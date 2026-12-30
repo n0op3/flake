@@ -5,6 +5,8 @@
     [
       homes-rem
       profile-laptop
+      keyring
+      activity-watch
       ./hardware
       ./configuration.nix
       ./modules

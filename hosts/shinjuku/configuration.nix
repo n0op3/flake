@@ -13,10 +13,6 @@
     info.enable = false;
   };
 
-  security.pam.services = {
-    greetd.enableGnomeKeyring = true;
-  };
-
   programs.appimage = {
     enable = true;
     binfmt = true; # Allow running AppImages just by supplying their path
@@ -27,7 +23,6 @@
 
   services = {
     envfs.enable = true;
-    gnome.gnome-keyring.enable = true;
     flatpak.enable = true;
     printing.enable = true;
 
