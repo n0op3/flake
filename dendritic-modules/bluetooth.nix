@@ -1,10 +1,10 @@
-let
-  common-bluetooth = {
-    services.bluetooth.enable = true;
-  };
-in
 {
-  flake.modules.nixos.bluetooth = common-bluetooth;
+  flake.modules.nixos.bluetooth = {
+    hardware.bluetooth = {
+      enable = true;
+      powerOnBoot = false;
+    };
+  };
   flake.modules.generic.finix-bluetooth =
     { inputs, ... }:
     {
@@ -13,7 +13,7 @@ in
         with inputs.self.modules.generic;
         [
           bluetooth
-          common-bluetooth
         ];
+      services.bluetooth.enable = true;
     };
 }
