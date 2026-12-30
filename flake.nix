@@ -4,9 +4,7 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       imports = [
         inputs.flake-parts.flakeModules.modules
-        (inputs.import-tree ./dendritic-modules)
-        (inputs.import-tree ./profiles)
-        (inputs.import-tree ./homes)
+        (inputs.import-tree ./aspects)
         ./hosts
       ];
       systems = [ "x86_64-linux" ];
