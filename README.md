@@ -34,9 +34,9 @@ learning process was very chaotic, and the amount of projects I took inspiration
 simply too large. Nevertheless, some notable personas definitely deserve thanks for
 bringing me to where I am now:
 
+- [raf](https://github.com/notashelf) for being an absolute Nix *kami*, and a really inspiring person in general
+- [N1meses](https://github.com/N1meses) for [their nixconfig](https://github.com/N1meses/nixconfig), which served as a great learning opportunity
 - [Vimjoyer](https://www.youtube.com/@vimjoyer) and [tonybtw](https://www.youtube.com/@tony-btw), for showing me NixOS and making me curious about it
-- [raf](https://github.com/notashelf) for being an absolute Nix *kami*, and a really
-  inspiring person in general
 - [vaxry](https://github.com/vaxerski) for making Hyprland, which made me switch to Arch,
   kickstarting my dive deeper into Linux
   
