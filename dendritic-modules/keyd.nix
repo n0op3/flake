@@ -4,6 +4,7 @@ let
       enable = true;
       keyboards = {
         laptop = {
+          ids = [ ];
           settings = {
             main = {
               capslock = "overload(meta, esc)";
