@@ -1,4 +1,6 @@
 { inputs, ... }: {
+  system.stateVersion = "27.05";
+
   imports =
     with inputs.self.modules.generic;
     with inputs.self.modules.nixos;
@@ -19,6 +21,4 @@
       ./configuration.nix
       ./modules
     ];
-
-  system.stateVersion = "25.11";
 }
