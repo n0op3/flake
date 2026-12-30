@@ -84,16 +84,6 @@
 
   hardware.console.keyMap = "pl2";
 
-  programs.nh.flake = "/home/rem/kessho";
-  users.users."rem" = {
-    isNormalUser = true;
-    extraGroups = [
-      "wheel"
-      "video"
-      "audio"
-    ];
-  };
-
   # hardware
   hardware.cpu.intel.updateMicrocode = true;
   hardware.graphics.extraPackages = with pkgs; [
@@ -118,13 +108,11 @@
     stow
     git
     btop
-    jujutsu
     wget
     iproute2
     iputils
     pciutils
     shadow
-    firefox
     (lib.hiPrio (
       writeShellScriptBin "finix-rebuild" ''
         exec ${nixos-rebuild}/bin/nixos-rebuild $@

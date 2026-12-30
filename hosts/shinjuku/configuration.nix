@@ -1,6 +1,5 @@
 {
   time.timeZone = "Europe/Warsaw";
-  programs.nh.flake = "/home/rem/kessho";
 
   documentation = {
     man = {
