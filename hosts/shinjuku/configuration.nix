@@ -2,14 +2,19 @@
   time.timeZone = "Europe/Warsaw";
 
   documentation = {
-    man = {
-      enable = true;
-      cache.enable = true;
-    };
+    dev.enable = true;
 
     nixos.enable = false;
     doc.enable = false;
     info.enable = false;
+
+    man = {
+      enable = true;
+      cache = {
+        enable = true;
+        generateAtRuntime = true;
+      };
+    };
   };
 
   programs.appimage = {
