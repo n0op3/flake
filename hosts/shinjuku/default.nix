@@ -14,6 +14,7 @@
       engineering
       software-dev
       cybersec
+      virtualization
       ./hardware
       ./configuration.nix
       ./modules
