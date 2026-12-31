@@ -1,11 +1,7 @@
-{ inputs, ... }: {
-  imports =
-    with inputs.finix.nixosModules;
-    with aspects.generic;
-    [
-      keyd
-      finix-keyd
-    ];
+{ aspects, ... }: {
+  imports = with aspects.finix.features; [
+    keyd
+  ];
 
   services.keyd.keyboards.laptop.ids = [ "k:05ac:0273:f2d1f5c2" ];
 

@@ -8,12 +8,7 @@
   aspects.finix.features.bluetooth =
     { inputs, ... }:
     {
-      imports =
-        with inputs.finix.nixosModules;
-        with aspects.generic;
-        [
-          bluetooth
-        ];
+      imports = with inputs.finix.nixosModules; [ bluetooth ];
       services.bluetooth.enable = true;
     };
 }

@@ -1,11 +1,15 @@
 { aspects, ... }: {
-  imports = with aspects.generic; [
-    finix.profiles.laptop
-    finix-keyring
-    users.rem
+  imports =
+    with aspects.generic;
+    with aspects.finix;
+    with features;
+    [
+      profiles.laptop
+      keyring
+      users.rem
 
-    ./hardware-configuration.nix
-    ./configuration.nix
-    ./modules
-  ];
+      ./hardware-configuration.nix
+      ./configuration.nix
+      ./modules
+    ];
 }
