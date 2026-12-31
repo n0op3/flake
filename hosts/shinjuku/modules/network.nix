@@ -15,7 +15,6 @@
       dns = "none";
       ethernet.macAddress = "permanent";
       wifi = {
-        backend = "iwd";
         macAddress = "permanent";
         scanRandMacAddress = false;
       };

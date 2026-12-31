@@ -29,9 +29,10 @@ let
       tuxedo
       (tui-timer pkgs)
       (makeDesktopItem {
-        name = "iwmenu";
-        desktopName = "Networks";
-        exec = "${iwmenu}/bin/iwmenu --launcher rofi";
+        name = "wifitui";
+        desktopName = "WiFi TUI";
+        # TODO: make this properly use the terminal module
+        exec = "${kitty}/bin/kitty --class wifitui -e ${wifitui}/bin/wifitui";
         icon = "applications-network";
         terminal = false;
         categories = [ "Network" ];
