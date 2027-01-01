@@ -22,22 +22,6 @@
 
   services.getty.enable = true;
 
-  # network
-  services.dhcpcd.enable = true;
-  services.dhcpcd.extraArgs = [ "--noipv6rs" ];
-  programs.resolvconf.enable = true;
-  programs.resolvconf.settings.name_servers_append = [
-    "1.1.1.1"
-    "1.0.0.1"
-  ];
-  programs.resolvconf.settings.resolv_conf_options = [
-    "timeout:2"
-    "attempts:2"
-  ];
-  programs.resolvconf.settings.libc_restart = "true";
-
-  services.iwd.enable = true;
-
   time.timeZone = "Europe/Warsaw";
   i18n.defaultLocale = "en_US.UTF-8";
   i18n.extraLocaleSettings = {
@@ -65,13 +49,6 @@
     "tty5"
     "tty6"
   ];
-
-  # audio
-  programs.pipewire.enable = true;
-  programs.pipewire.alsa.enable = true;
-  programs.wireplumber.enable = true;
-  services.rtkit.enable = true;
-  users.groups.audio.gid = config.ids.gids.audio;
 
   hardware.console.keyMap = "pl2";
 

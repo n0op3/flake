@@ -24,6 +24,7 @@ in
           nh
           shell
           cleanup
+          network
           sysadmin
         ];
     };
@@ -42,7 +43,7 @@ in
           nh
           shell
           cleanup
-
+          network
           sysadmin
 
           nix-daemon

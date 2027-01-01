@@ -30,6 +30,10 @@ in
           wireplumber
         ];
 
+        services.rtkit.enable = true;
+
+        users.groups.audio.gid = config.ids.gids.audio;
+
         finit.cgroups.system = {
           "cpu.weight" = 100;
         };
