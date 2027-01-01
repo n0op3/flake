@@ -35,8 +35,21 @@ in
         };
       };
     };
-    finix.features.network = {
-      imports = [ common-networking ];
+    finix.features.network = { inputs, config, ... }: {
+      imports = with inputs.finix.nixosModules; [
+        vnstat
+        networkmanager
+        common-networking
+      ];
+
+      services.polkit.extraConfig = ''
+          polkit.addRule(function(action, subject) {
+          if (subject.isInGroup("networkmanager") &&
+              action.id.indexOf("org.freedesktop.NetworkManager.") === 0) {
+              return polkit.Result.YES;
+          }
+        });
+      '';
 
       services = {
         networkmanager.enable = true;
