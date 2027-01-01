@@ -48,6 +48,11 @@ in
       system = "x86_64-linux";
     };
 
+    shinjuku-finix = mkFinixHost {
+      hostName = "shinjuku-finix";
+      system = "x86_64-linux";
+    };
+
     hokkaido = mkFinixHost {
       hostName = "hokkaido";
       system = "x86_64-linux";

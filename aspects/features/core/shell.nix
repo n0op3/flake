@@ -22,6 +22,7 @@ let
   common-pkgs = { inputs, pkgs, ... }: {
     imports = [ nix-scripts ];
     environment.systemPackages = with pkgs; [
+      zsh
       starship
       jj-starship
       microfetch
@@ -56,6 +57,20 @@ in
         defaultEditor = true;
       };
     };
-    finix.features.shell.imports = [ common-pkgs ];
+    finix.features.shell = { inputs, ... }: {
+      imports = [
+        inputs.finix.nixosModules.bash
+        common-pkgs
+      ];
+      # fallback
+      programs.bash.enable = true;
+
+      environment.etc."zshenv".text = ''
+        if [ -z "$__ETC_PROFILE_SOURCED" ]; then
+            export __ETC_PROFILE_SOURCED=1
+            emulate sh -c '. /etc/profile'
+        fi
+      '';
+    };
   };
 }

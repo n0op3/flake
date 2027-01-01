@@ -1,0 +1,5 @@
+{ inputs, ... }: {
+  nixpkgs.overlays = with inputs; [
+    mac-style-plymouth.overlays.default
+  ];
+}

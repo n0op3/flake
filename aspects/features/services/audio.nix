@@ -28,6 +28,7 @@ in
           common-pkgs
           pipewire
           wireplumber
+          rtkit
         ];
 
         services.rtkit.enable = true;

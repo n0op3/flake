@@ -1,6 +1,7 @@
 let
   base-pkgs = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
+      shadow
       jujutsu
       git
       git-credential-manager
@@ -29,7 +30,7 @@ in
         ];
     };
   aspects.finix.profiles.base =
-    { inputs, aspects, ... }:
+    { inputs, aspects, pkgs, ... }:
     {
       imports =
         with inputs.finix.nixosModules;
@@ -60,6 +61,8 @@ in
           iwd
           eudev
         ];
+
+      hardware.firmware = with pkgs; [ linux-firmware ];
 
       providers.scheduler.backend = "fcron";
       services.chrony.enable = true;
