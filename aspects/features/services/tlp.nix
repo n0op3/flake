@@ -26,11 +26,18 @@ in
 {
   aspects = {
     nixos.features.tlp = tlp;
-    finix.features.tlp = { inputs, ... }: {
+    finix.features.tlp = { inputs, lib, ... }: {
       imports = [
         inputs.finix.nixosModules.tlp
         tlp
       ];
+
+      services.tlp.settings = lib.mapAttrs (_: lib.mkForce) {
+        CPU_SCALING_GOVERNOR_ON_AC = "schedutil";
+        CPU_SCALING_GOVERNOR_ON_BAT = "schedutil";
+        CPU_ENERGY_PERF_POLICY_ON_AC = "balance_performance";
+        CPU_ENERGY_PERF_POLICY_ON_BAT = "balance_power";
+      };
     };
   };
 }
