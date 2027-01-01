@@ -30,7 +30,12 @@ in
         ];
     };
   aspects.finix.profiles.base =
-    { inputs, aspects, pkgs, ... }:
+    {
+      inputs,
+      aspects,
+      pkgs,
+      ...
+    }:
     {
       imports =
         with inputs.finix.nixosModules;
@@ -62,11 +67,23 @@ in
           eudev
         ];
 
+      # TODO: break this into modules as well
+
       hardware.firmware = with pkgs; [ linux-firmware ];
 
       fonts.fontconfig.enable = true;
       fonts.enableDefaultPackages = true;
 
+      services.getty.enable = true;
+      services.getty.ttys = [
+        "tty2"
+        "tty3"
+        "tty4"
+        "tty5"
+        "tty6"
+      ];
+
+      programs.sudo.enable = true;
       providers.scheduler.backend = "fcron";
       services.chrony.enable = true;
       services.eudev.enable = true;

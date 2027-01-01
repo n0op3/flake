@@ -1,15 +1,7 @@
 {
   time.timeZone = "Europe/Warsaw";
-  services.getty.enable = true;
-  services.greetd.settings.terminal.vt = 1;
-  services.getty.ttys = [
-    "tty2"
-    "tty3"
-    "tty4"
-    "tty5"
-    "tty6"
-  ];
-  # bootloader
+
+  # bootloader (TODO: move to 'profiles.base')
   programs.limine.enable = true;
   programs.limine.efiSupport = true;
   programs.limine.settings.editor_enabled = true;
@@ -18,6 +10,6 @@
   boot.loader.efi.canTouchEfiVariables = true;
 
   # root shell on the console when stage 1 fails
+  # TODO: remove once stable
   boot.initrd.emergencyAccess = true;
-  programs.sudo.enable = true;
 }
