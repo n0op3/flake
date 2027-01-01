@@ -29,6 +29,7 @@ let
       onefetch
       file
       wget
+      curl
       fzf
       ripgrep
       inputs.kawaru.packages.${pkgs.stdenv.hostPlatform.system}.default
