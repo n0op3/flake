@@ -37,8 +37,6 @@
   };
 
   hardware.graphics.enable = true;
-  fonts.fontconfig.enable = true;
-  fonts.enableDefaultPackages = true;
 
   # login
   services.greetd.settings.terminal.vt = 1;

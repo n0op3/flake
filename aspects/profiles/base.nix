@@ -64,6 +64,9 @@ in
 
       hardware.firmware = with pkgs; [ linux-firmware ];
 
+      fonts.fontconfig.enable = true;
+      fonts.enableDefaultPackages = true;
+
       providers.scheduler.backend = "fcron";
       services.chrony.enable = true;
       services.eudev.enable = true;
