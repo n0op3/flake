@@ -48,6 +48,7 @@ in
 
           nix-daemon
           chronyd
+          fcron
           openssh
           sysklogd
           limine
@@ -60,8 +61,7 @@ in
           eudev
         ];
 
-      # TODO: figure out what's with the scheduler backends not being available
-      providers.scheduler.backend = "none";
+      providers.scheduler.backend = "fcron";
       services.chrony.enable = true;
       services.eudev.enable = true;
       services.elogind.enable = true;
