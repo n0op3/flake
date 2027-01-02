@@ -8,7 +8,6 @@
       users.rem
       profiles.laptop
       keyring
-      audio
       graphics-design
       engineering
       software-dev
