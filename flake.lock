@@ -433,15 +433,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1791477010,
+        "lastModified": 1798026329,
         "narHash": "sha256-usY0zO64+9vBehINsBcK2hl74ZF84veKFlcwgbd1b7o=",
-        "owner": "n0op3",
+        "owner": "Ronin-CK",
         "repo": "HyprQuickFrame",
-        "rev": "4667f59c134bf009b6639fe20f6004f5c7cd1356",
+        "rev": "56b4c57b3f76ddd38a99f8db837e949656301197",
         "type": "github"
       },
       "original": {
-        "owner": "n0op3",
+        "owner": "Ronin-CK",
         "repo": "HyprQuickFrame",
         "type": "github"
       }
