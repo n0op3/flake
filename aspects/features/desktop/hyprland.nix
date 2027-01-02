@@ -116,6 +116,7 @@ let
       packages = with pkgs; [
         nerd-fonts.jetbrains-mono
         fira-code
+        noto-fonts-cjk-sans
       ];
     };
   };
