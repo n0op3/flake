@@ -1,10 +1,4 @@
-{
-  config,
-  lib,
-  pkgs,
-  ...
-}:
-{
+{ config, pkgs, ... }: {
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
@@ -16,7 +10,9 @@
 
   hardware.nvidia = {
     package = config.boot.kernelPackages.nvidiaPackages.new_feature;
+    kernelModule = "open";
     modesetting.enable = true;
+    power.suspend.enable = true;
     prime = {
       offload.enable = true;
       offload.enableOffloadCmd = true;
@@ -24,13 +20,6 @@
       nvidiaBusId = "PCI:1:0:0";
     };
   };
-
-  # environment.variables.AQ_DRM_DEVICES = "/dev/dri/igpu:/dev/dri/dgpu";
-
-  # services.udev.extraRules = ''
-  #   SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:00:02.0", SYMLINK+="dri/igpu"
-  #   SUBSYSTEM=="drm", KERNEL=="card*", KERNELS=="0000:01:00.0", SYMLINK+="dri/dgpu"
-  # '';
 
   boot.extraModprobeConfig = ''
     options nvidia_modeset vblank_sem_control=0
@@ -50,16 +39,4 @@
     "nvidia_drm"
     "nvidia_uvm"
   ];
-
-  # systemd.services.nvidia-late-load = {
-  #   description = "Load the NVIDIA DRM stack after Plymouth has exited";
-  #   wantedBy = [ "display-manager.service" ];
-  #   before = [ "display-manager.service" ];
-  #   after = [ "plymouth-quit-wait.service" ];
-  #   serviceConfig = {
-  #     Type = "oneshot";
-  #     RemainAfterExit = true;
-  #     ExecStart = "${pkgs.kmod}/bin/modprobe -a nvidia_drm nvidia_uvm";
-  #   };
-  # };
 }
