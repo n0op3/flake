@@ -12,6 +12,9 @@ in
       imports = [ common-cleanup ];
       boot.tmp.cleanOnBoot = true;
     };
-    finix.features.cleanup = common-cleanup;
+    finix.features.cleanup = {
+      imports = [ common-cleanup ];
+      finit.tmpfiles.clean.enable = true;
+    };
   };
 }
