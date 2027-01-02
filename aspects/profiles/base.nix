@@ -1,7 +1,6 @@
 let
   base-pkgs = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
-      shadow
       jujutsu
       git
       git-credential-manager

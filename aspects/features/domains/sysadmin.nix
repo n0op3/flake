@@ -1,6 +1,8 @@
 let
   sysadmin-pkgs = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
+      shadow
+      openssh
       stow
       iw
       vim
