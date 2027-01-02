@@ -1,15 +1,4 @@
 { pkgs, ... }: {
-  programs.sudo.enable = true;
-  programs.bash.enable = true;
-
-  # bootloader
-  # TODO: put this into base
-  programs.limine.enable = true;
-  programs.limine.efiSupport = true;
-  programs.limine.settings.editor_enabled = true;
-  programs.limine.settings.wallpaper = [ ];
-  programs.limine.maxGenerations = 10;
-  boot.loader.efi.canTouchEfiVariables = true;
 
   # low-RAM machine: one build at a time
   services.nix-daemon.settings.max-jobs = 1;

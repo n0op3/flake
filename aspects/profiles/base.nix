@@ -53,12 +53,12 @@ in
           network
           sysadmin
 
+          bootloader
           nix-daemon
           chronyd
           fcron
           openssh
           sysklogd
-          limine
           sudo
           polkit
           getty
