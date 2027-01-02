@@ -50,7 +50,6 @@
 
   environment.systemPackages = with pkgs; [
     neovim
-    man-db
     yazi
     gnumake
     zsh

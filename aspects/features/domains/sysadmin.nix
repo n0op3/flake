@@ -10,6 +10,7 @@ let
       gdu
       usbutils
       smartmontools
+      man-db
       man-pages
       man-pages-posix
       killall
