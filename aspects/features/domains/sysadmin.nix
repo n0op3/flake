@@ -5,7 +5,7 @@ let
       openssh
       stow
       iw
-      vim
+      neovim
       duf
       gdu
       usbutils
