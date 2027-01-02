@@ -2,8 +2,8 @@
   imports = [ inputs.finix-community-modules.nixosModules.nix-ld ];
 
   services.nix-daemon.settings = {
-    cores = 3;
-    max-jobs = 4;
+    max-jobs = 2;
+    cores = 8;
   };
 
   environment.systemPackages = with pkgs; [
