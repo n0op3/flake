@@ -10,5 +10,9 @@ in
     nixos = class;
     finix = class;
     generic = class;
+    overlays = lib.mkOption {
+      type = lib.types.listOf lib.types.raw;
+      default = [ ];
+    };
   };
 }

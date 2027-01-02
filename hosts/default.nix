@@ -11,6 +11,7 @@ let
       modules = [
         inputs.hjem.nixosModules.default
         ./${hostName}
+        { nixpkgs.overlays = config.aspects.overlays; }
         {
           networking.hostName = hostName;
           nixpkgs.hostPlatform = system;
@@ -24,6 +25,7 @@ let
       pkgs = import inputs.nixpkgs {
         inherit system;
         config.allowUnfree = true;
+        overlays = config.aspects.overlays;
       };
     in
     inputs.finix.lib.finixSystem {
