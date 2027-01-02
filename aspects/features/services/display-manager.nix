@@ -1,15 +1,21 @@
 let
-  display-manager = { pkgs, ... }: {
+  display-manager = { pkgs, lib, ... }: {
     services.greetd = {
       enable = true;
       settings = {
         terminal.vt = 1;
         default_session = {
-          user = "greeter";
-          command = "${pkgs.tuigreet}/bin/tuigreet --remember";
+          command = "${lib.getExe pkgs.tuigreet} --remember";
         };
       };
     };
+    services.getty.ttys = [
+      "tty2"
+      "tty3"
+      "tty4"
+      "tty5"
+      "tty6"
+    ];
   };
 in
 {
@@ -20,6 +26,7 @@ in
         inputs.finix.nixosModules.greetd
         display-manager
       ];
+      finit.runlevel = 3;
     };
   };
 }

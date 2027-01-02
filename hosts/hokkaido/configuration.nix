@@ -1,11 +1,9 @@
-{ config, pkgs, ... }: {
-  finit.runlevel = 3;
-  finit.services.nix-daemon.environment.CURL_CA_BUNDLE = config.security.pki.caBundle;
-
+{ pkgs, ... }: {
   programs.sudo.enable = true;
   programs.bash.enable = true;
 
   # bootloader
+  # TODO: put this into base
   programs.limine.enable = true;
   programs.limine.efiSupport = true;
   programs.limine.settings.editor_enabled = true;
@@ -13,14 +11,9 @@
   programs.limine.maxGenerations = 10;
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # root shell on the console when stage 1 fails
-  boot.initrd.emergencyAccess = true;
-
   # low-RAM machine: one build at a time
   services.nix-daemon.settings.max-jobs = 1;
   services.nix-daemon.settings.cores = 3;
-
-  services.getty.enable = true;
 
   time.timeZone = "Europe/Warsaw";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -37,16 +30,6 @@
   };
 
   hardware.graphics.enable = true;
-
-  # login
-  services.greetd.settings.terminal.vt = 1;
-  services.getty.ttys = [
-    "tty2"
-    "tty3"
-    "tty4"
-    "tty5"
-    "tty6"
-  ];
 
   hardware.console.keyMap = "pl2";
 

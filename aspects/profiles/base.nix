@@ -33,6 +33,7 @@ in
       inputs,
       aspects,
       lib,
+      config,
       pkgs,
       ...
     }:
@@ -68,6 +69,7 @@ in
         ];
 
       # TODO: break this into modules as well
+      finit.services.nix-daemon.environment.CURL_CA_BUNDLE = config.security.pki.caBundle;
 
       hardware.firmware = with pkgs; [ linux-firmware ];
       security.pam.environment.PATH.default = lib.mkBefore [ "@{HOME}/.nix-profile/bin" ];
@@ -81,20 +83,14 @@ in
         ))
       ];
 
+      programs.sudo.enable = true;
+
+      providers.scheduler.backend = "fcron";
+
       fonts.fontconfig.enable = true;
       fonts.enableDefaultPackages = true;
 
       services.getty.enable = true;
-      services.getty.ttys = [
-        "tty2"
-        "tty3"
-        "tty4"
-        "tty5"
-        "tty6"
-      ];
-
-      programs.sudo.enable = true;
-      providers.scheduler.backend = "fcron";
       services.chrony.enable = true;
       services.eudev.enable = true;
       services.elogind.enable = true;
