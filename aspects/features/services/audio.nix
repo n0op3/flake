@@ -1,6 +1,7 @@
 let
   common-pkgs = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
+      wireplumber
       pamixer
       pulseaudio
     ];
