@@ -71,6 +71,7 @@ in
       # TODO: break this into modules as well
 
       hardware.firmware = with pkgs; [ linux-firmware ];
+      security.pam.environment.PATH.default = lib.mkBefore [ "@{HOME}/.nix-profile/bin" ];
 
       environment.systemPackages = with pkgs; [
         nixos-rebuild
