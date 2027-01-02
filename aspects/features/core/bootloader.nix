@@ -5,7 +5,7 @@
       enable = true;
       efiSupport = true;
       settings = {
-        timeout = 0;
+        timeout = 1;
         editor_enabled = true;
       };
       maxGenerations = 10;
