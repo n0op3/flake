@@ -58,6 +58,28 @@ in
               };
             };
           };
+          pulse.settings = {
+            "pulse.rules" = [
+              {
+                matches = [
+                  {
+                    "application.process.binary" = "electron";
+                    "application.name" = "vesktop";
+                  }
+                ];
+                actions.quirks = [ "block-source-volume" ];
+              }
+              {
+                matches = [
+                  {
+                    "application.process.binary" = "electron";
+                    "application.name" = "Element";
+                  }
+                ];
+                actions.quirks = [ "block-source-volume" ];
+              }
+            ];
+          };
           jack.settings = {
             "12-jack-low-latency" = {
               "jack.properties" = {
