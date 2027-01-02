@@ -22,6 +22,7 @@ let
     ) { });
   desktop-apps = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
+      xdg-utils
       anki
       libnotify
       qalculate-gtk
