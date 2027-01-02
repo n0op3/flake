@@ -24,7 +24,7 @@
 
     # Custom flakes
     kawaru = {
-      url = "github:n0op3/kawaru";
+      url = "github:typedRem/kawaru";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

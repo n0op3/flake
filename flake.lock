@@ -594,15 +594,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1787398631,
-        "narHash": "sha256-G/6wXOYo1DzDL3KZ3BaOaM7ynr4ZjR8yPIhSW330JD0=",
-        "owner": "n0op3",
+        "lastModified": 1798463231,
+        "narHash": "sha256-TIr+bHR9OtLduGbz0FzboplZl7FE7LYsJqq7g3xCWvI=",
+        "owner": "typedRem",
         "repo": "kawaru",
-        "rev": "2080547e72a8d6f820e4cef90dbd8544ae5429a8",
+        "rev": "643c82d250d7f250571c94375ba75288fd050ef3",
         "type": "github"
       },
       "original": {
-        "owner": "n0op3",
+        "owner": "typedRem",
         "repo": "kawaru",
         "type": "github"
       }

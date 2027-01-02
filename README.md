@@ -45,5 +45,5 @@ around this software. If you're reading this, you're the best <3
 
 # License
 Everything here is licensed under
-[GPLv3](https://github.com/n0op3/kessho/blob/main/LICENSE), yada yada. If you take anything from here you think is creative enough to give
+[GPLv3](https://github.com/typedRem/kessho/blob/main/LICENSE), yada yada. If you take anything from here you think is creative enough to give
 credit for, a credit would be nice. Otherwise, feel free to just yank whatever :>
