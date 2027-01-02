@@ -33,6 +33,7 @@ in
     {
       inputs,
       aspects,
+      lib,
       pkgs,
       ...
     }:
@@ -70,6 +71,15 @@ in
       # TODO: break this into modules as well
 
       hardware.firmware = with pkgs; [ linux-firmware ];
+
+      environment.systemPackages = with pkgs; [
+        nixos-rebuild
+        (lib.hiPrio (
+          writeShellScriptBin "finix-rebuild" ''
+            exec ${nixos-rebuild}/bin/nixos-rebuild $@
+          ''
+        ))
+      ];
 
       fonts.fontconfig.enable = true;
       fonts.enableDefaultPackages = true;

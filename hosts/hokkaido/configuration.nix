@@ -79,11 +79,6 @@
     iputils
     pciutils
     shadow
-    (lib.hiPrio (
-      writeShellScriptBin "finix-rebuild" ''
-        exec ${nixos-rebuild}/bin/nixos-rebuild $@
-      ''
-    ))
   ];
 
   services.openssh.enable = true;
